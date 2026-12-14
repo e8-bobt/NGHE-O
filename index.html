@@ -1,0 +1,3039 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3D5919" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="[ŋɛː.ɔ]" />
+  <title>[ŋɛː.ɔ] — Ngữ Âm Tiếng Anh & Cơ Quan Phát Âm</title>
+
+  <!-- Inline SVG Favicon & Apple Touch Icon chuẩn logo [ŋ] + lưới 11/8 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%233D5919'/%3E%3Cline x1='0' y1='108' x2='120' y2='108' stroke='%23F8F9F0' stroke-width='1.5'/%3E%3Cline x1='108' y1='0' x2='108' y2='120' stroke='%23F8F9F0' stroke-width='1.5'/%3E%3Cpath d='M 21,16 H 28 V 22 C 31,17 36,15 41,15 C 48,15 52,20 52,28 V 50 C 52,61 45,67 34,67 L 31,60 C 39,60 44,56 44,49 V 28 C 44,23 41,21 37,21 C 32,21 29,24 29,30 V 49 H 21 Z' fill='%23F8F9F0'/%3E%3Cg fill='%23F8F9F0'%3E%3Crect x='89' y='58' width='4' height='19'/%3E%3Crect x='98' y='58' width='4' height='19'/%3E%3Ctext x='95.5' y='101' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='25'%3E8%3C/text%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Hammersmith+One&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            e8: {
+              green: '#3D5919',
+              'green-dark': '#2d4212',
+              'green-soft': '#eef1e2',
+              'green-tint': '#e4e9d3',
+              orange: '#FF751F',
+              'orange-soft': '#fff1e7',
+              cream: '#F8F9F0',
+              'cream-card': '#fcfdf8'
+            }
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Noto Sans"', 'sans-serif'],
+            display: ['"Hammersmith One"', '"Be Vietnam Pro"', 'sans-serif'],
+            ipa: ['"Noto Sans"', '"Lucida Sans Unicode"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --e8-green: #3D5919;
+      --e8-orange: #FF751F;
+      --e8-cream: #F8F9F0;
+    }
+
+    html, body {
+      background-color: #F8F9F0;
+      color: #3D5919;
+      font-family: 'Be Vietnam Pro', 'Noto Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-e8-display {
+      font-family: 'Hammersmith One', 'Be Vietnam Pro', sans-serif;
+    }
+
+    /* Hammersmith One không có glyph tiếng Việt có dấu -> chữ có dấu bị trộn sang font khác.
+       Phần tử display nào chứa tiếng Việt có dấu sẽ dùng Be Vietnam Pro (đủ glyph) cho cả cụm chữ. */
+    .e8-vi {
+      font-family: 'Be Vietnam Pro', 'Noto Sans', sans-serif !important;
+      font-weight: 700;
+    }
+
+    .ipa-symbol {
+      font-family: 'Noto Sans', 'Lucida Sans Unicode', 'Segoe UI', sans-serif;
+    }
+
+    /* Safe Area chuẩn cho iPhone 15 Pro (Face ID / Dynamic Island & Home Indicator) */
+    .e8-header-safe {
+      padding-top: max(env(safe-area-inset-top), 14px);
+    }
+    .e8-footer-safe {
+      padding-bottom: max(env(safe-area-inset-bottom), 28px);
+    }
+
+    /* Hiệu ứng SVG Cơ quan phát âm mượt mà */
+    .vocal-path {
+      transition: d 0.45s cubic-bezier(0.22, 1, 0.36, 1), fill 0.35s ease, stroke 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes vibrate {
+      0%, 100% { transform: translateX(0px) scaleY(1); }
+      25% { transform: translateX(-1.8px) scaleY(1.06); }
+      50% { transform: translateX(1.8px) scaleY(0.94); }
+      75% { transform: translateX(-1.2px) scaleY(1.04); }
+    }
+    .vocal-vibrate {
+      animation: vibrate 0.14s infinite linear;
+      transform-origin: center;
+    }
+    @keyframes airflowPulse {
+      0% { stroke-dashoffset: 24; opacity: 0.35; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.35; }
+    }
+    .airflow-anim {
+      stroke-dasharray: 6 6;
+      animation: airflowPulse 0.85s infinite linear;
+    }
+    @keyframes plosiveBurst {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      70% { transform: scale(1.25); opacity: 0.4; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .burst-anim {
+      animation: plosiveBurst 1.1s infinite ease-out;
+      transform-origin: center;
+    }
+
+    /* Ẩn thanh cuộn ngang cho dải tab trên mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Gạch chân cam #FF751F chuẩn KANSAN nav bar */
+    .e8-nav-tab {
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .e8-nav-tab.active {
+      background-color: rgba(248, 249, 240, 0.09);
+      color: #F8F9F0;
+    }
+    .e8-nav-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.5px;
+      background-color: #FF751F;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-e8-cream text-e8-green antialiased">
+
+  <!-- ======================================================================= -->
+  <!-- HEADER ELEVENTH8 — TỐI ƯU SAFE-AREA CHO IPHONE 15 PRO (NO FACE ID BLUR) -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-e8-green text-e8-cream shadow-md">
+    <!-- Tầng 1: Logo Mark + Divider + Stylized Name [ŋɛː.ɔ] + Accent Selector -->
+    <div class="e8-header-safe max-w-7xl mx-auto px-4 sm:px-6 pb-3.5 flex items-center justify-between gap-3">
+      <!-- Cụm nhận diện bên trái -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <!-- Logo vuông bo góc chuẩn đính kèm: [ŋ] góc trên trái + [11/8] góc dưới phải + lưới trắng -->
+        <button onclick="switchMainTab('chart')" title="Về trang Bảng 44 âm IPA" class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-e8-cream/55 bg-e8-green overflow-hidden shadow-sm hover:border-e8-orange transition focus:outline-none">
+          <svg viewBox="0 0 120 120" class="w-full h-full block" role="img" aria-label="Logo [ŋɛː.ɔ] eleventh8">
+            <rect width="120" height="120" fill="#3D5919" />
+            <!-- Lưới vuông góc đặc trưng 118 -->
+            <line x1="0" y1="108" x2="120" y2="108" stroke="#F8F9F0" stroke-width="1.6" />
+            <line x1="108" y1="0" x2="108" y2="120" stroke="#F8F9F0" stroke-width="1.6" />
+            <!-- Ký tự đơn nguyên [ŋ] góc trên bên trái -->
+            <path d="M 21,16 H 28 V 22 C 31,17 36,15 41,15 C 48,15 52,20 52,28 V 50 C 52,61 45,67 34,67 L 31,60 C 39,60 44,56 44,49 V 28 C 44,23 41,21 37,21 C 32,21 29,24 29,30 V 49 H 21 Z" fill="#F8F9F0" />
+            <!-- Dấu ấn 11 / 8 góc dưới bên phải -->
+            <g fill="#F8F9F0">
+              <rect x="88.5" y="57" width="4.2" height="19" />
+              <rect x="97.5" y="57" width="4.2" height="19" />
+              <text x="95" y="101" text-anchor="middle" font-family="'Hammersmith One', sans-serif" font-weight="700" font-size="25">8</text>
+            </g>
+          </svg>
+        </button>
+
+        <!-- Vạch chia dọc đứng #F8F9F0 chuẩn KANSAN header -->
+        <div class="w-[2px] h-10 sm:h-11 bg-e8-cream/90 shrink-0"></div>
+
+        <!-- Tên ứng dụng Stylized [ŋɛː.ɔ] + Subtitle tiếng Việt in hoa -->
+        <div class="min-w-0">
+          <h1 class="font-e8-display text-2xl sm:text-[28px] tracking-[0.08em] leading-none text-e8-cream truncate">
+            [ŋɛː.ɔ]
+          </h1>
+          <p class="font-e8-display text-[9px] sm:text-[11px] tracking-[0.14em] uppercase text-e8-cream/85 mt-1.5 truncate">
+            NGỮ ÂM TIẾNG ANH &amp; CƠ QUAN PHÁT ÂM
+          </p>
+        </div>
+      </div>
+
+      <!-- Cụm nút chuyển giọng đọc US / UK bên phải -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span class="hidden md:inline-block text-[10px] font-e8-display uppercase tracking-[0.14em] text-e8-cream/75 mr-1">Giọng mẫu:</span>
+        <div class="flex items-center rounded-xl border border-e8-cream/40 p-1 bg-e8-green-dark/50" role="group" aria-label="Chọn giọng Anh-Mỹ hoặc Anh-Anh">
+          <button onclick="setAccent('en-US')" id="accent-us" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-e8-display text-xs tracking-wider bg-e8-orange text-e8-cream shadow-sm transition">
+            US
+          </button>
+          <button onclick="setAccent('en-GB')" id="accent-uk" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-e8-display text-xs tracking-wider text-e8-cream/80 hover:text-e8-cream transition">
+            UK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tầng 2: Thanh điều hướng 4 Tab liền khối (đường kẻ mảnh + gạch chân cam #FF751F) -->
+    <nav class="border-t border-e8-cream/20 bg-e8-green" aria-label="Điều hướng chức năng">
+      <div class="max-w-7xl mx-auto flex items-stretch overflow-x-auto no-scrollbar">
+        <button onclick="switchMainTab('chart')" id="tab-btn-chart" class="e8-nav-tab active flex-1 min-w-[126px] px-3 sm:px-5 py-3 text-center text-xs sm:text-sm font-bold tracking-wide text-e8-cream whitespace-nowrap">
+          Bảng 44 âm IPA
+        </button>
+        <button onclick="switchMainTab('confusing')" id="tab-btn-confusing" class="e8-nav-tab flex-1 min-w-[126px] px-3 sm:px-5 py-3 text-center text-xs sm:text-sm font-bold tracking-wide text-e8-cream/75 hover:text-e8-cream whitespace-nowrap">
+          Cặp âm dễ nhầm
+        </button>
+        <button onclick="switchMainTab('anatomy')" id="tab-btn-anatomy" class="e8-nav-tab flex-1 min-w-[126px] px-3 sm:px-5 py-3 text-center text-xs sm:text-sm font-bold tracking-wide text-e8-cream/75 hover:text-e8-cream whitespace-nowrap">
+          Cơ quan phát âm
+        </button>
+        <button onclick="switchMainTab('quiz')" id="tab-btn-quiz" class="e8-nav-tab flex-1 min-w-[112px] px-3 sm:px-5 py-3 text-center text-xs sm:text-sm font-bold tracking-wide text-e8-cream/75 hover:text-e8-cream whitespace-nowrap">
+          Luyện nghe
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- THÔNG BÁO TOAST THAY THẾ ALERT -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-text" class="bg-e8-green text-e8-cream border border-e8-cream/30 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- NỘI DUNG CHÍNH (NỀN #F8F9F0 CHUẨN STYLE GUIDE)                          -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: BẢNG IPA 44 ÂM + SƠ ĐỒ ORGANS OF SPEECH ĐỘNG + CHI TIẾT ÂM    -->
+    <!-- ===================================================================== -->
+    <div id="view-chart" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- CỘT TRÁI (7 CỘT): BỘ LỌC & BẢNG 44 ÂM IPA -->
+      <section class="lg:col-span-7 space-y-5">
+        
+        <!-- Khung chọn Phụ âm / Nguyên âm & Chú thích Vô thanh / Hữu thanh -->
+        <div class="bg-e8-cream-card rounded-2xl p-4 border border-e8-green/20 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button onclick="setPhonemeCategory('consonants')" id="cat-consonants" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-e8-green text-e8-cream shadow-sm transition">
+                Phụ âm (24)
+              </button>
+              <button onclick="setPhonemeCategory('vowels')" id="cat-vowels" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-e8-green-soft text-e8-green hover:bg-e8-green-tint transition">
+                Nguyên âm (20)
+              </button>
+              <button onclick="setPhonemeCategory('all')" id="cat-all" class="px-3 py-2 rounded-xl text-xs font-bold bg-e8-green-soft text-e8-green/80 hover:bg-e8-green-tint transition">
+                Tất cả (44)
+              </button>
+            </div>
+
+            <!-- Chú thích 2 màu nhận diện ELEVENTH8: Xanh Olive (#3D5919) = Vô thanh, Cam (#FF751F) = Hữu thanh -->
+            <div class="flex items-center gap-2.5 text-xs font-bold">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-e8-green-soft text-e8-green border border-e8-green/25">
+                <span class="w-2.5 h-2.5 rounded-full bg-e8-green"></span> Vô thanh (Voiceless)
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-e8-orange-soft text-e8-green border border-e8-orange/45">
+                <span class="w-2.5 h-2.5 rounded-full bg-e8-orange"></span> Hữu thanh (Voiced)
+              </span>
+            </div>
+          </div>
+
+          <!-- Bộ lọc chuyên sâu cho Phụ âm -->
+          <div id="consonant-filters" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-e8-green/15">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-e8-green/65 mb-1">Phương thức (Manner)</label>
+              <select id="filter-manner" onchange="renderIPAChart()" class="w-full rounded-xl bg-e8-cream border border-e8-green/25 px-3 py-2 text-xs font-semibold text-e8-green focus:outline-none focus:ring-2 focus:ring-e8-orange">
+                <option value="all">Tất cả phương thức</option>
+                <option value="Plosive">Plosive (Âm bật/tắc)</option>
+                <option value="Fricative">Fricative (Âm xát)</option>
+                <option value="Affricate">Affricate (Âm tắc xát)</option>
+                <option value="Nasal">Nasal (Âm mũi)</option>
+                <option value="Lateral Approximant">Lateral (Âm bên)</option>
+                <option value="Approximant">Approximant (Âm tiếp cận)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-e8-green/65 mb-1">Vị trí cấu âm (Place)</label>
+              <select id="filter-place" onchange="renderIPAChart()" class="w-full rounded-xl bg-e8-cream border border-e8-green/25 px-3 py-2 text-xs font-semibold text-e8-green focus:outline-none focus:ring-2 focus:ring-e8-orange">
+                <option value="all">Tất cả vị trí</option>
+                <option value="Bilabial">Bilabial (Hai môi)</option>
+                <option value="Labiodental">Labiodental (Môi - Răng)</option>
+                <option value="Dental">Dental (Giữa hai răng)</option>
+                <option value="Alveolar">Alveolar (Chân răng/Lợi)</option>
+                <option value="Post-alveolar">Post-alveolar (Sau chân răng)</option>
+                <option value="Palatal">Palatal (Ngạc cứng)</option>
+                <option value="Velar">Velar (Ngạc mềm/Gốc lưỡi)</option>
+                <option value="Glottal">Glottal (Thanh hầu)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-e8-green/65 mb-1">Dây thanh (Voicing)</label>
+              <select id="filter-voicing" onchange="renderIPAChart()" class="w-full rounded-xl bg-e8-cream border border-e8-green/25 px-3 py-2 text-xs font-semibold text-e8-green focus:outline-none focus:ring-2 focus:ring-e8-orange">
+                <option value="all">Tất cả (Vô &amp; Hữu thanh)</option>
+                <option value="voiceless">Voiceless (Vô thanh - không rung)</option>
+                <option value="voiced">Voiced (Hữu thanh - có rung)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vùng hiển thị danh sách 44 âm IPA -->
+        <div id="ipa-chart-container" class="space-y-5"></div>
+
+      </section>
+
+      <!-- CỘT PHẢI (5 CỘT): SƠ ĐỒ ORGANS OF SPEECH & HƯỚNG DẪN CHI TIẾT -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-[132px] space-y-5">
+        
+        <!-- CARD 1: SƠ ĐỒ CƠ QUAN PHÁT ÂM ĐỘNG (SVG VOCAL TRACT) -->
+        <div class="bg-e8-cream-card rounded-2xl p-4 sm:p-5 border border-e8-green/20 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <span class="font-e8-display text-[11px] uppercase tracking-[0.12em] text-e8-orange">Mô phỏng Giải phẫu Khẩu hình</span>
+              <h2 class="text-base font-bold text-e8-green">
+                Cơ Quan Phát Âm (Organs of Speech)
+              </h2>
+            </div>
+            <div id="voicing-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-e8-green-soft text-e8-green border border-e8-green/25 shrink-0">
+              Vô thanh • Dây thanh mở
+            </div>
+          </div>
+
+          <!-- Khung SVG mặt cắt ngang đầu & khoang miệng -->
+          <div class="relative bg-e8-cream rounded-xl border border-e8-green/20 p-2 overflow-hidden">
+            <!-- Thanh chuyển đổi pha cho âm bật (Plosive: Pha 1 Mím chặn hơi vs Pha 2 Bật mở môi) -->
+            <div id="plosive-phase-bar" class="hidden flex items-center justify-between gap-2 mb-2 px-2.5 py-1.5 rounded-lg bg-e8-green-soft border border-e8-green/20">
+              <span class="text-[11px] font-bold text-e8-green">Pha âm bật (Plosive):</span>
+              <div class="flex items-center gap-1 bg-e8-cream p-0.5 rounded-md border border-e8-green/20">
+                <button onclick="setPlosivePhase('release')" id="phase-btn-release" class="px-2 py-1 rounded text-[11px] font-bold bg-e8-green text-e8-cream transition">
+                  Pha 2: Bật mở môi
+                </button>
+                <button onclick="setPlosivePhase('closure')" id="phase-btn-closure" class="px-2 py-1 rounded text-[11px] font-bold text-e8-green/80 hover:bg-e8-green-soft transition">
+                  Pha 1: Mím chặn hơi
+                </button>
+              </div>
+            </div>
+
+            <svg id="vocal-tract-svg" viewBox="0 0 420 330" class="w-full h-auto max-h-[305px] select-none" role="img" aria-label="Sơ đồ mặt cắt cơ quan phát âm tiếng Anh">
+              <defs>
+                <linearGradient id="tongueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff8e47" />
+                  <stop offset="100%" stop-color="#FF751F" />
+                </linearGradient>
+                <linearGradient id="lipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff8e47" />
+                  <stop offset="100%" stop-color="#FF751F" />
+                </linearGradient>
+                <marker id="arrowGreen" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#3D5919" />
+                </marker>
+                <marker id="arrowOrange" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6 Z" fill="#FF751F" />
+                </marker>
+              </defs>
+
+              <!-- 1. Đường viền hộp sọ, trán, sống mũi, chóp mũi, nhân trung mượt mà (tới gốc môi trên 122,135) -->
+              <path d="M 122,135 L 116,122 C 102,118 88,111 89,100 C 90,90 106,74 114,54 C 121,34 134,18 164,16 C 234,12 318,42 340,132 C 356,194 338,266 314,312 L 210,312 L 210,274" 
+                    fill="#eef1e2" stroke="#3D5919" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Vùng nền khoang miệng bên trong -->
+              <path d="M 122,135 L 266,135 L 266,274 L 132,270 L 122,193 Z" fill="#F8F9F0" />
+
+              <!-- Đường viền cằm & xương hàm dưới động -->
+              <path id="svg-jaw-contour" class="vocal-path" d="M 122,193 C 114,199 108,208 110,219 C 112,230 110,248 122,262 C 134,274 176,274 210,274" 
+                    fill="#eef1e2" stroke="#3D5919" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 2. Khoang mũi (Nasal Cavity) -->
+              <path id="svg-nasal-cavity" d="M 118,108 C 142,80 202,72 248,100 C 264,112 270,136 268,162 L 244,158 C 246,134 234,114 198,108 C 162,102 134,110 118,108 Z" 
+                    fill="#e4e9d3" stroke="#3D5919" stroke-opacity="0.45" stroke-width="1.5" />
+
+              <!-- 3. Vòm miệng: Lợi (Alveolar Ridge), Ngạc cứng (Hard Palate), Ngạc mềm (Velum) -->
+              <path id="svg-alveolar" d="M 133,138 C 140,131 148,128 158,127" fill="none" stroke="#FF751F" stroke-width="5" stroke-linecap="round" />
+              <path id="svg-hard-palate" d="M 158,127 C 176,123 196,124 210,129" fill="none" stroke="#3D5919" stroke-width="5" stroke-linecap="round" />
+              <path id="svg-velum" class="vocal-path" d="M 210,129 C 228,133 244,136 258,133" fill="none" stroke="#648c32" stroke-width="5.5" stroke-linecap="round" />
+
+              <!-- 4. Răng cửa trên & Răng cửa dưới -->
+              <rect id="svg-upper-teeth" x="127" y="138" width="7" height="16" rx="1.5" fill="#F8F9F0" stroke="#3D5919" stroke-width="1.4" />
+              <rect id="svg-lower-teeth" class="vocal-path" x="127" y="174" width="7" height="16" rx="1.5" fill="#F8F9F0" stroke="#3D5919" stroke-width="1.4" />
+
+              <!-- 5. Thành họng sau & Thanh quản -->
+              <path d="M 268,162 L 268,295" fill="none" stroke="#3D5919" stroke-opacity="0.55" stroke-width="2.5" />
+              <path d="M 228,232 L 228,295" fill="none" stroke="#3D5919" stroke-opacity="0.55" stroke-width="2.5" />
+
+              <!-- 6. LƯỠI (Tongue) -->
+              <path id="svg-tongue" class="vocal-path" d="M 136,192 C 158,180 192,178 220,192 C 232,202 232,240 228,272 L 152,272 C 142,250 132,212 136,192 Z" 
+                    fill="url(#tongueGrad)" stroke="#c7520a" stroke-width="1.8" opacity="0.95" />
+
+              <!-- 7. MÔI TRÊN & MÔI DƯỚI ĐỘNG -->
+              <path id="svg-upper-lip" class="vocal-path" d="M 122,135 C 113,136 109,144 112,151 C 116,154 123,152 126,147 L 126,138 Z" 
+                    fill="url(#lipGrad)" stroke="#c7520a" stroke-width="1.5" stroke-linejoin="round" />
+              <path id="svg-lower-lip" class="vocal-path" d="M 122,193 C 113,192 109,184 112,177 C 116,174 123,176 126,181 L 126,190 Z" 
+                    fill="url(#lipGrad)" stroke="#c7520a" stroke-width="1.5" stroke-linejoin="round" />
+
+              <!-- 8. DÂY THANH QUẢN (Vocal Cords / Glottis) -->
+              <g id="svg-vocal-cords-group" transform="translate(248, 272)">
+                <rect x="-21" y="-10" width="42" height="20" rx="8" fill="#2d4212" stroke="#3D5919" stroke-width="1.2" />
+                <path id="svg-vocal-cord-left" d="M -14,0 Q -6,-6 0,0 Q -6,6 -14,0" fill="#F8F9F0" />
+                <path id="svg-vocal-cord-right" d="M 14,0 Q 6,-6 0,0 Q 6,6 14,0" fill="#F8F9F0" />
+              </g>
+
+              <!-- 9. Điểm tiếp xúc cấu âm -->
+              <circle id="svg-contact-point" cx="116" cy="163" r="9.5" fill="#FF751F" fill-opacity="0.3" stroke="#FF751F" stroke-width="2" class="vocal-path" />
+              <circle id="svg-burst-ring" cx="116" cy="163" r="12" fill="none" stroke="#3D5919" stroke-width="2" class="burst-anim hidden" />
+
+              <!-- 10. Luồng hơi (Airflow Paths) -->
+              <path id="svg-airflow-oral" d="M 248,260 L 248,182 C 248,162 216,160 172,163 C 142,165 118,164 80,164" 
+                    fill="none" stroke="#3D5919" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowGreen)" class="airflow-anim" />
+              <path id="svg-airflow-nasal" d="M 248,195 C 250,145 236,112 198,104 C 162,96 126,108 86,120" 
+                    fill="none" stroke="#FF751F" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrowOrange)" class="airflow-anim hidden" />
+
+              <!-- 11. Nhãn chú thích giải phẫu -->
+              <g font-size="9" font-weight="700" fill="#3D5919">
+                <text x="186" y="88" text-anchor="middle">Khoang mũi (Nasal)</text>
+
+                <text x="72" y="144" text-anchor="end">Môi (Lips)</text>
+                <line x1="75" y1="141" x2="112" y2="144" stroke="#3D5919" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="2 2" />
+                <circle cx="114" cy="144" r="1.8" fill="#FF751F" />
+
+                <text x="72" y="166" text-anchor="end">Răng (Teeth)</text>
+                <polyline points="75,163 102,163 130,148" fill="none" stroke="#3D5919" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="2 2" />
+                <circle cx="131" cy="147" r="1.8" fill="#3D5919" />
+
+                <text x="142" y="117" text-anchor="middle" fill="#c7520a">Lợi (Alveolar)</text>
+                <line x1="142" y1="120" x2="142" y2="132" stroke="#c7520a" stroke-width="1" />
+
+                <text x="190" y="116" text-anchor="middle" fill="#3D5919">Ngạc cứng</text>
+                <line x1="186" y1="119" x2="184" y2="125" stroke="#3D5919" stroke-width="1" />
+
+                <text x="234" y="122" text-anchor="start" fill="#4e7022">Ngạc mềm (Velum)</text>
+
+                <text x="182" y="222" text-anchor="middle" fill="#F8F9F0" font-weight="700">Lưỡi (Tongue)</text>
+
+                <text x="248" y="297" text-anchor="middle" font-weight="700">Dây thanh (Vocal Cords)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Thông số nhanh -->
+          <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+            <div class="bg-e8-cream rounded-xl p-2 border border-e8-green/15">
+              <span class="block text-[10px] uppercase text-e8-green/60 font-bold">Vị trí (Place)</span>
+              <span id="stat-place" class="text-xs font-bold text-e8-green">Hai môi (Bilabial)</span>
+            </div>
+            <div class="bg-e8-cream rounded-xl p-2 border border-e8-green/15">
+              <span class="block text-[10px] uppercase text-e8-green/60 font-bold">Cách phát (Manner)</span>
+              <span id="stat-manner" class="text-xs font-bold text-e8-green">Âm bật (Plosive)</span>
+            </div>
+            <div class="bg-e8-cream rounded-xl p-2 border border-e8-green/15">
+              <span class="block text-[10px] uppercase text-e8-green/60 font-bold">Luồng hơi (Airflow)</span>
+              <span id="stat-airflow" class="text-xs font-bold text-e8-orange">Mím môi -> Bật hơi mạnh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: HƯỚNG DẪN KHẨU HÌNH CHI TIẾT & MẸO CHO NGƯỜI VIỆT -->
+        <div class="bg-e8-cream-card rounded-2xl p-4 sm:p-5 border border-e8-green/20 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-e8-green/15">
+            <div class="flex items-center gap-3.5">
+              <div id="detail-symbol-box" class="w-16 h-16 rounded-2xl bg-e8-green-soft text-e8-green border-2 border-e8-green flex items-center justify-center text-3xl font-bold ipa-symbol shadow-sm shrink-0">
+                /p/
+              </div>
+              <div>
+                <h3 id="detail-title-vi" class="text-base sm:text-lg font-bold text-e8-green">Âm bật hai môi vô thanh</h3>
+                <p id="detail-title-en" class="font-e8-display text-xs tracking-wide text-e8-green/70 mt-0.5">Voiceless Bilabial Plosive</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button onclick="playCurrentSound(1.0)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-e8-green hover:bg-e8-green-dark text-e8-cream text-xs font-bold shadow-sm transition">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/></svg>
+                    Nghe mẫu
+                  </button>
+                  <button onclick="playCurrentSound(0.6)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-e8-green-soft hover:bg-e8-green-tint text-e8-green border border-e8-green/20 text-xs font-bold transition">
+                    🐢 Chậm (0.6x)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. Kỹ thuật đặt khẩu hình -->
+          <div class="space-y-2.5">
+            <h4 class="font-e8-display text-xs uppercase tracking-wider text-e8-green/70">1. Kỹ thuật đặt khẩu hình (Articulation)</h4>
+            <ul id="detail-steps" class="space-y-2 text-xs sm:text-sm text-e8-green/90"></ul>
+          </div>
+
+          <!-- Lưu ý đặc biệt cho người Việt -->
+          <div class="bg-e8-orange-soft border border-e8-orange/45 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-e8-green font-bold text-xs sm:text-sm">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-e8-orange"></span>
+              <span>Lưu ý đặc biệt cho người Việt giao tiếp</span>
+            </div>
+            <p id="detail-vn-tip" class="text-xs sm:text-sm text-e8-green/95 leading-relaxed"></p>
+          </div>
+
+          <!-- 2. Từ vựng ví dụ -->
+          <div class="space-y-2">
+            <h4 class="font-e8-display text-xs uppercase tracking-wider text-e8-green/70">2. Từ vựng thực hành (Bấm để nghe)</h4>
+            <div id="detail-examples" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- 3. Cặp tối thiểu -->
+          <div id="minimal-pair-box" class="space-y-2 pt-2 border-t border-e8-green/15">
+            <h4 class="font-e8-display text-xs uppercase tracking-wider text-e8-green/70">3. Luyện phân biệt cặp âm dễ nhầm (Minimal Pairs)</h4>
+            <div id="detail-minimal-pairs" class="space-y-2"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: CÁC CẶP ÂM & CHUỖI TỪ DỄ NHẦM LẪN PHỔ BIẾN CHO NGƯỜI VIỆT   -->
+    <!-- ===================================================================== -->
+    <div id="view-confusing" class="hidden space-y-6">
+      <div class="bg-e8-cream-card rounded-2xl p-5 sm:p-6 border border-e8-green/20 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="font-e8-display text-xs uppercase tracking-[0.12em] text-e8-orange">Minimal Sets &amp; Vietnamese Error Analysis</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-e8-green mt-0.5">Các Cặp Âm &amp; Chuỗi Từ Dễ Nhầm Lẫn Phổ Biến</h2>
+            <p class="text-xs sm:text-sm text-e8-green/80 mt-1">
+              Bấm từng từ để so sánh trực tiếp hoặc bấm <strong>"Đọc nối tiếp cả chuỗi"</strong> để luyện tai nghe sự khác biệt tinh tế về độ dài nguyên âm, âm cuối và độ rung dây thanh.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="stopSequencePlayback()" class="px-3.5 py-2 rounded-xl bg-e8-green-soft hover:bg-e8-green-tint border border-e8-green/20 text-xs font-bold text-e8-green transition">
+              ⏹ Dừng đọc chuỗi
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="confusing-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 border-t border-e8-green/15"></div>
+      </div>
+
+      <!-- Danh sách các thẻ chuỗi từ dễ nhầm -->
+      <div id="confusing-cards-container" class="grid grid-cols-1 xl:grid-cols-2 gap-5"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: GIẢI PHẪU CƠ QUAN PHÁT ÂM (ORGANS OF SPEECH EXPLORER)         -->
+    <!-- ===================================================================== -->
+    <div id="view-anatomy" class="hidden space-y-6">
+      <div class="bg-e8-cream-card rounded-2xl p-5 sm:p-6 border border-e8-green/20 shadow-sm">
+        <div class="max-w-3xl mb-6">
+          <span class="font-e8-display text-xs uppercase tracking-[0.12em] text-e8-orange">Ngữ âm học cấu âm (Articulatory Phonetics)</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-e8-green mt-1">Giải Phẫu Cơ Quan Phát Âm (Organs of Speech)</h2>
+          <p class="text-sm text-e8-green/80 mt-1">
+            Bấm vào từng cơ quan trong danh sách dưới đây để hiểu rõ chức năng tạo âm và xem toàn bộ các âm tiếng Anh được hình thành tại vị trí đó.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div id="anatomy-list" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
+
+          <div class="lg:col-span-7 bg-e8-cream rounded-2xl p-5 border border-e8-green/20 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-e8-green/15 pb-3">
+              <div>
+                <h3 id="anat-title" class="text-lg sm:text-xl font-bold text-e8-green">1. Lips (Đôi môi)</h3>
+                <p id="anat-subtitle" class="text-xs font-semibold text-e8-green/70">Cơ quan cấu âm chủ động (Active Articulator)</p>
+              </div>
+              <span id="anat-tag" class="px-3 py-1 rounded-full font-e8-display text-xs bg-e8-green text-e8-cream">Bilabial / Labiodental</span>
+            </div>
+
+            <p id="anat-desc" class="text-sm text-e8-green/90 leading-relaxed"></p>
+
+            <div class="bg-e8-cream-card p-4 rounded-xl border border-e8-green/20 space-y-2">
+              <h4 class="font-e8-display text-xs uppercase tracking-wider text-e8-orange">Vai trò trong tiếng Anh &amp; So sánh tiếng Việt:</h4>
+              <p id="anat-role" class="text-xs sm:text-sm text-e8-green/90 leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-e8-display text-xs uppercase tracking-wider text-e8-green/70">Các âm IPA sử dụng cơ quan này (Bấm để xem sơ đồ):</h4>
+              <div id="anat-phonemes" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: LUYỆN NGHE PHÂN BIỆT CẶP ÂM (MINIMAL PAIRS EAR TRAINING)      -->
+    <!-- ===================================================================== -->
+    <div id="view-quiz" class="hidden max-w-3xl mx-auto">
+      <div class="bg-e8-cream-card rounded-2xl p-5 sm:p-8 border border-e8-green/20 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-e8-green/15 pb-4">
+          <div>
+            <span class="font-e8-display text-xs uppercase tracking-[0.12em] text-e8-orange">Ear Training cho người Việt</span>
+            <h2 class="text-xl font-bold text-e8-green">Luyện Nghe Phân Biệt Cặp Âm Dễ Nhầm</h2>
+          </div>
+          <div class="text-right bg-e8-green-soft px-3.5 py-1.5 rounded-xl border border-e8-green/20">
+            <span class="block text-[10px] text-e8-green/70 font-bold uppercase">Điểm số</span>
+            <span id="quiz-score" class="font-e8-display text-base text-e8-green">0 / 0</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-e8-display text-xs text-e8-green/70 uppercase tracking-wider mb-2">Chọn nhóm cặp âm luyện tập:</label>
+          <select id="quiz-category" onchange="generateQuizQuestion()" class="w-full sm:w-auto rounded-xl bg-e8-cream border border-e8-green/25 px-4 py-2.5 text-sm font-bold text-e8-green focus:outline-none focus:ring-2 focus:ring-e8-orange">
+            <option value="all">Tổng hợp các cặp người Việt hay nhầm nhất</option>
+            <option value="pb">/p/ vs /b/ (Bật hơi vô thanh vs Hữu thanh)</option>
+            <option value="ths">/θ/ vs /s/ và /ð/ vs /d/ (Âm thè lưỡi Dental)</option>
+            <option value="shs">/ʃ/ vs /s/ (Cong môi nặng vs Xát nhẹ)</option>
+            <option value="vowels">/iː/ vs /ɪ/ và /æ/ vs /e/ (Nguyên âm ngắn vs dài)</option>
+            <option value="finals">Âm cuối /t/ vs /d/ và /s/ vs /z/ (Ending sounds)</option>
+          </select>
+        </div>
+
+        <div class="bg-e8-cream rounded-2xl p-6 text-center border border-e8-green/20 space-y-4">
+          <p class="text-sm font-medium text-e8-green/80">Bấm nút loa bên dưới và chọn từ bạn nghe được:</p>
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            <button onclick="playQuizAudio(1.0)" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-e8-green hover:bg-e8-green-dark text-e8-cream font-bold text-base shadow-md transition transform active:scale-95">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+              Nghe từ cần đoán
+            </button>
+            <button onclick="playQuizAudio(0.6)" class="px-4 py-3.5 rounded-2xl bg-e8-cream-card border border-e8-green/25 text-e8-green font-bold text-sm hover:bg-e8-green-soft transition">
+              🐢 Nghe chậm
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <div id="quiz-feedback" class="hidden rounded-xl p-4 text-sm space-y-2"></div>
+
+        <div class="flex justify-end">
+          <button onclick="generateQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-e8-orange hover:opacity-95 text-e8-cream font-bold text-sm shadow-sm transition">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- FOOTER CHUẨN ELEVENTH8 — ĐỐI XỨNG MOTTO LATIN & DẤU ẤN 11/8             -->
+  <!-- ======================================================================= -->
+  <footer class="w-full bg-e8-green text-e8-cream mt-10 border-t border-e8-cream/15">
+    <div class="e8-footer-safe max-w-5xl mx-auto px-4 sm:px-6 pt-8 text-center">
+      <!-- Hàng đối xứng: EX INSANIA SANITAS — [11 / 8] — EX FURORE LUCIDITAS -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+        <span class="font-e8-display text-xs sm:text-sm tracking-[0.26em] uppercase text-e8-cream">
+          EX INSANIA SANITAS
+        </span>
+
+        <!-- Dấu ấn 11 xếp chồng trên 8 chính giữa -->
+        <div class="flex flex-col items-center justify-center select-none shrink-0" aria-label="118">
+          <div class="flex items-center gap-[5px] mb-1">
+            <span class="block w-[4px] h-[18px] bg-e8-cream"></span>
+            <span class="block w-[4px] h-[18px] bg-e8-cream"></span>
+          </div>
+          <span class="font-e8-display text-2xl leading-none text-e8-cream">8</span>
+        </div>
+
+        <span class="font-e8-display text-xs sm:text-sm tracking-[0.26em] uppercase text-e8-cream">
+          EX FURORE LUCIDITAS
+        </span>
+      </div>
+
+      <!-- Bản quyền dùng chữ thường eleventh8 theo đúng quy định digital trong Style Guide -->
+      <p class="font-e8-display text-xs sm:text-sm tracking-[0.12em] text-e8-cream/95 mt-5">
+        &copy; 2026 eleventh8&trade;
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 0. HỆ THỐNG HÌNH DÁNG MÔI & CẰM ĐỘNG (6 TRẠNG THÁI CHUẨN GIẢI PHẪU)
+    // =========================================================================
+    const LIP_SHAPES = {
+      open: {
+        upper: 'M 122,135 C 113,136 109,144 112,151 C 116,154 123,152 126,147 L 126,138 Z',
+        lower: 'M 122,193 C 113,192 109,184 112,177 C 116,174 123,176 126,181 L 126,190 Z',
+        jaw:   'M 122,193 C 114,199 108,208 110,219 C 112,230 110,248 122,262 C 134,274 176,274 210,274',
+        lowerTeethY: 174
+      },
+      closed: {
+        upper: 'M 122,135 C 112,143 109,156 112,163 C 117,164 123,163 126,158 L 126,138 Z',
+        lower: 'M 122,188 C 112,181 109,170 112,163 C 117,162 123,163 126,168 L 126,185 Z',
+        jaw:   'M 122,188 C 114,194 108,203 110,214 C 112,225 110,244 122,258 C 134,271 176,274 210,274',
+        lowerTeethY: 169
+      },
+      bilabial_burst: {
+        upper: 'M 122,135 C 112,140 108,149 111,156 C 116,158 123,156 126,151 L 126,138 Z',
+        lower: 'M 122,193 C 112,189 108,178 111,171 C 116,169 123,171 126,176 L 126,190 Z',
+        jaw:   'M 122,193 C 114,199 108,208 110,219 C 112,230 110,248 122,262 C 134,274 176,274 210,274',
+        lowerTeethY: 173
+      },
+      labiodental: {
+        upper: 'M 122,135 C 114,135 110,141 113,147 C 117,149 123,147 126,143 L 126,137 Z',
+        lower: 'M 122,192 C 117,181 122,162 127,154 C 131,152 135,154 136,160 C 135,168 129,178 126,189 Z',
+        jaw:   'M 122,192 C 115,198 110,207 112,218 C 114,229 112,247 123,261 C 135,273 176,274 210,274',
+        lowerTeethY: 171
+      },
+      round: {
+        upper: 'M 122,135 C 109,138 99,146 101,155 C 105,158 115,155 125,148 L 125,138 Z',
+        lower: 'M 122,193 C 109,190 99,182 101,173 C 105,170 115,173 125,180 L 125,190 Z',
+        jaw:   'M 122,193 C 113,199 107,208 109,219 C 111,230 110,248 122,262 C 134,274 176,274 210,274',
+        lowerTeethY: 174
+      },
+      spread: {
+        upper: 'M 122,135 C 115,137 114,144 117,149 C 120,151 125,149 127,145 L 127,138 Z',
+        lower: 'M 122,194 C 115,192 114,185 117,180 C 120,178 125,180 127,184 L 127,191 Z',
+        jaw:   'M 122,194 C 115,200 109,209 111,220 C 113,231 111,249 123,263 C 135,275 176,274 210,274',
+        lowerTeethY: 176
+      }
+    };
+
+    // =========================================================================
+    // 1. CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 44 ÂM IPA (24 PHỤ ÂM + 20 NGUYÊN ÂM)
+    // =========================================================================
+    const IPA_DATA = [
+      // -------------------- 1. PLOSIVES (6 ÂM) --------------------
+      {
+        id: 'p', symbol: '/p/', category: 'consonant', manner: 'Plosive', mannerVi: 'Âm bật (Plosive)',
+        place: 'Bilabial', placeVi: 'Hai môi (Bilabial)', voicing: 'voiceless',
+        titleVi: 'Âm bật hai môi vô thanh', titleEn: 'Voiceless Bilabial Plosive',
+        airflowVi: 'Mím môi -> Bật hơi mạnh',
+        sampleWord: 'pen',
+        svg: {
+          lipState: 'bilabial_burst',
+          tongue: 'M 138,194 C 160,182 192,180 220,194 C 232,204 232,240 228,272 L 152,272 C 142,250 134,214 138,194 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 113, y: 163 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Pha 1 — Mím chặn hơi (Closure):</strong> Mím chặt hai môi lại để chặn hoàn toàn luồng hơi từ phổi đi lên; ngạc mềm nâng lên bịt lối mũi.',
+          '<strong>Pha 2 — Bật mở môi (Release):</strong> Mở bật hai môi thật nhanh để luồng hơi thoát mạnh ra ngoài qua khe môi (tạo tiếng bật gió aspirated khi đứng đầu từ).',
+          '<strong>Dây thanh (Vocal Cords):</strong> Mở hoàn toàn, <em>không rung</em> (đặt tay lên cổ họng không thấy rung).'
+        ],
+        vnTip: 'Người Việt hay đọc /p/ giống chữ "p" không bật hơi trong tiếng Việt (như "pin") khiến người bản xứ nghe nhầm thành /b/ ("bin"). Hãy đặt một tờ giấy mỏng trước miệng: khi đọc "pen", tờ giấy phải bay lên do luồng hơi bật mạnh! Đặc biệt không được nuốt âm /p/ ở cuối từ như "stop", "cup".',
+        examples: [
+          { pos: 'Đầu từ', word: 'pen', ipa: '/pen/', vi: 'cây bút' },
+          { pos: 'Giữa từ', word: 'happy', ipa: '/ˈhæpi/', vi: 'vui vẻ' },
+          { pos: 'Cuối từ', word: 'stop', ipa: '/stɒp/', vi: 'dừng lại' }
+        ],
+        minimalPairs: [
+          { w1: 'pig', ipa1: '/pɪɡ/', vi1: 'con lợn', w2: 'big', ipa2: '/bɪɡ/', vi2: 'to lớn' },
+          { w1: 'pack', ipa1: '/pæk/', vi1: 'đóng gói', w2: 'back', ipa2: '/bæk/', vi2: 'quay lại' }
+        ]
+      },
+      {
+        id: 'b', symbol: '/b/', category: 'consonant', manner: 'Plosive', mannerVi: 'Âm bật (Plosive)',
+        place: 'Bilabial', placeVi: 'Hai môi (Bilabial)', voicing: 'voiced',
+        titleVi: 'Âm bật hai môi hữu thanh', titleEn: 'Voiced Bilabial Plosive',
+        airflowVi: 'Mím môi -> Bật nhẹ + Rung',
+        sampleWord: 'book',
+        svg: {
+          lipState: 'bilabial_burst',
+          tongue: 'M 138,194 C 160,182 192,180 220,194 C 232,204 232,240 228,272 L 152,272 C 142,250 134,214 138,194 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 113, y: 163 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Pha 1 — Mím chặn hơi (Closure):</strong> Khép nhẹ hai môi lại tương tự /p/ để giữ luồng hơi trong khoang miệng.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung mạnh</em> ngay từ trước khi hai môi mở ra.',
+          '<strong>Pha 2 — Bật mở môi (Release):</strong> Hai môi tách mở giải phóng luồng hơi có kèm tiếng thanh (giọng) trầm ấm, ít bật gió hơn /p/.'
+        ],
+        vnTip: 'Âm /b/ ở đầu từ khá giống chữ "b" tiếng Việt (như "ba"). Tuy nhiên, khi /b/ đứng cuối từ tiếng Anh ("job", "cab"), người Việt thường bỏ hẳn hoặc biến thành /p/. Hãy giữ độ rung nhẹ ở cổ họng trước khi khép môi kết thúc từ.',
+        examples: [
+          { pos: 'Đầu từ', word: 'book', ipa: '/bʊk/', vi: 'quyển sách' },
+          { pos: 'Giữa từ', word: 'baby', ipa: '/ˈbeɪbi/', vi: 'em bé' },
+          { pos: 'Cuối từ', word: 'job', ipa: '/dʒɒb/', vi: 'công việc' }
+        ],
+        minimalPairs: [
+          { w1: 'bat', ipa1: '/bæt/', vi1: 'con dơi', w2: 'pat', ipa2: '/pæt/', vi2: 'vỗ nhẹ' },
+          { w1: 'cab', ipa1: '/kæb/', vi1: 'xe taxi', w2: 'cap', ipa2: '/kæp/', vi2: 'mũ lưỡi trai' }
+        ]
+      },
+      {
+        id: 't', symbol: '/t/', category: 'consonant', manner: 'Plosive', mannerVi: 'Âm bật (Plosive)',
+        place: 'Alveolar', placeVi: 'Chân răng (Alveolar)', voicing: 'voiceless',
+        titleVi: 'Âm bật chân răng vô thanh', titleEn: 'Voiceless Alveolar Plosive',
+        airflowVi: 'Bật hơi từ đầu lưỡi & lợi',
+        sampleWord: 'tea',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 140,136 C 158,154 188,172 220,192 C 232,204 232,240 228,272 L 152,272 C 142,246 134,166 140,136 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 142, y: 135 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Nâng đầu lưỡi (Tongue Tip) chạm chặt vào phần lợi ngay sau răng cửa trên (Alveolar Ridge) để chặn hơi.',
+          '<strong>Luồng hơi (Airflow):</strong> Hạ nhanh đầu lưỡi xuống để luồng hơi bật mạnh ra ngoài (tạo tiếng gió sắc gọn).',
+          '<strong>Dây thanh (Vocal Cords):</strong> Mở yên, <em>không rung</em>.'
+        ],
+        vnTip: 'Khác với chữ "t" tiếng Việt (đầu lưỡi chạm mặt sau răng trên và không bật hơi), âm /t/ tiếng Anh đặt đầu lưỡi lùi lên gờ lợi và bật hơi gió rõ ràng. Lỗi phổ biến nhất của người Việt là quên bật âm /t/ cuối từ ("cat", "want", "last").',
+        examples: [
+          { pos: 'Đầu từ', word: 'tea', ipa: '/tiː/', vi: 'trà' },
+          { pos: 'Giữa từ', word: 'water', ipa: '/ˈwɔːtə/', vi: 'nước' },
+          { pos: 'Cuối từ', word: 'cat', ipa: '/kæt/', vi: 'con mèo' }
+        ],
+        minimalPairs: [
+          { w1: 'tie', ipa1: '/taɪ/', vi1: 'cà vạt', w2: 'die', ipa2: '/daɪ/', vi2: 'chết' },
+          { w1: 'hat', ipa1: '/hæt/', vi1: 'cái mũ', w2: 'had', ipa2: '/hæd/', vi2: 'đã có' }
+        ]
+      },
+      {
+        id: 'd', symbol: '/d/', category: 'consonant', manner: 'Plosive', mannerVi: 'Âm bật (Plosive)',
+        place: 'Alveolar', placeVi: 'Chân răng (Alveolar)', voicing: 'voiced',
+        titleVi: 'Âm bật chân răng hữu thanh', titleEn: 'Voiced Alveolar Plosive',
+        airflowVi: 'Bật từ lợi + Rung dây thanh',
+        sampleWord: 'dog',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 140,136 C 158,154 188,172 220,192 C 232,204 232,240 228,272 L 152,272 C 142,246 134,166 140,136 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 142, y: 135 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Đặt đầu lưỡi chạm vào gờ lợi trên (Alveolar Ridge) y hệt vị trí của âm /t/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung lên</em> tạo âm thanh hữu thanh.',
+          '<strong>Luồng hơi (Airflow):</strong> Bật nhẹ đầu lưỡi xuống để giải phóng âm thanh.'
+        ],
+        vnTip: 'Người Việt hay đọc /d/ tiếng Anh giống chữ "đ" tiếng Việt (đặt lưỡi sát răng) hoặc làm mất âm /d/ ở cuối từ ("good", "bad", "need"). Khi đứng cuối từ, /d/ làm cho nguyên âm đứng trước nó được kéo dài hơn một chút so với khi đứng trước /t/ ("bad" dài hơn "bat").',
+        examples: [
+          { pos: 'Đầu từ', word: 'dog', ipa: '/dɒɡ/', vi: 'con chó' },
+          { pos: 'Giữa từ', word: 'lady', ipa: '/ˈleɪdi/', vi: 'quý cô' },
+          { pos: 'Cuối từ', word: 'good', ipa: '/ɡʊd/', vi: 'tốt' }
+        ],
+        minimalPairs: [
+          { w1: 'do', ipa1: '/duː/', vi1: 'làm', w2: 'to', ipa2: '/tuː/', vi2: 'tới' },
+          { w1: 'bed', ipa1: '/bed/', vi1: 'cái giường', w2: 'bet', ipa2: '/bet/', vi2: 'cá cược' }
+        ]
+      },
+      {
+        id: 'k', symbol: '/k/', category: 'consonant', manner: 'Plosive', mannerVi: 'Âm bật (Plosive)',
+        place: 'Velar', placeVi: 'Ngạc mềm (Velar)', voicing: 'voiceless',
+        titleVi: 'Âm bật ngạc mềm vô thanh', titleEn: 'Voiceless Velar Plosive',
+        airflowVi: 'Bật hơi từ gốc lưỡi',
+        sampleWord: 'key',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 146,198 C 172,190 198,134 218,136 C 234,146 232,230 228,272 L 152,272 C 142,248 138,214 146,198 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 134 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Nâng phần cuống/gốc lưỡi (Back of Tongue) chạm chặt vào ngạc mềm (Velum) ở phía sau vòm miệng.',
+          '<strong>Luồng hơi (Airflow):</strong> Hạ nhanh gốc lưỡi xuống để luồng hơi bật mạnh từ cổ họng ra ngoài.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Mở yên, <em>không rung</em>.'
+        ],
+        vnTip: 'Chữ "c/k" trong tiếng Việt không bật hơi gió mạnh như /k/ tiếng Anh. Ngoài ra, ở cuối từ như "book", "like", "back", người Việt hay ngậm miệng giữ hơi mà quên bật tiếng "kh" nhẹ ở cuống lưỡi.',
+        examples: [
+          { pos: 'Đầu từ', word: 'key', ipa: '/kiː/', vi: 'chìa khóa' },
+          { pos: 'Giữa từ', word: 'sky', ipa: '/skaɪ/', vi: 'bầu trời' },
+          { pos: 'Cuối từ', word: 'book', ipa: '/bʊk/', vi: 'quyển sách' }
+        ],
+        minimalPairs: [
+          { w1: 'coat', ipa1: '/kəʊt/', vi1: 'áo khoác', w2: 'goat', ipa2: '/ɡəʊt/', vi2: 'con dê' },
+          { w1: 'back', ipa1: '/bæk/', vi1: 'phía sau', w2: 'bag', ipa2: '/bæɡ/', vi2: 'cái túi' }
+        ]
+      },
+      {
+        id: 'g', symbol: '/ɡ/', category: 'consonant', manner: 'Plosive', mannerVi: 'Âm bật (Plosive)',
+        place: 'Velar', placeVi: 'Ngạc mềm (Velar)', voicing: 'voiced',
+        titleVi: 'Âm bật ngạc mềm hữu thanh', titleEn: 'Voiced Velar Plosive',
+        airflowVi: 'Bật gốc lưỡi + Rung dây thanh',
+        sampleWord: 'go',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 146,198 C 172,190 198,134 218,136 C 234,146 232,230 228,272 L 152,272 C 142,248 138,214 146,198 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 134 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Nâng gốc lưỡi chạm vào ngạc mềm (Velum) giống vị trí của /k/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung mạnh</em> ở thanh quản.',
+          '<strong>Luồng hơi (Airflow):</strong> Hạ gốc lưỡi để bật âm thanh hữu thanh ra ngoài.'
+        ],
+        vnTip: 'Người Việt hay nhầm /ɡ/ với âm "g" xát nhẹ trong tiếng Việt (như "gà") hoặc đọc cuối từ "big", "dog" thành âm /k/ vô thanh. Hãy làm rung cổ họng rõ khi phát âm.',
+        examples: [
+          { pos: 'Đầu từ', word: 'go', ipa: '/ɡəʊ/', vi: 'đi' },
+          { pos: 'Giữa từ', word: 'sugar', ipa: '/ˈʃʊɡə/', vi: 'đường' },
+          { pos: 'Cuối từ', word: 'big', ipa: '/bɪɡ/', vi: 'to lớn' }
+        ],
+        minimalPairs: [
+          { w1: 'girl', ipa1: '/ɡɜːl/', vi1: 'cô gái', w2: 'curl', ipa2: '/kɜːl/', vi2: 'uốn xoăn' },
+          { w1: 'dog', ipa1: '/dɒɡ/', vi1: 'con chó', w2: 'dock', ipa2: '/dɒk/', vi2: 'bến tàu' }
+        ]
+      },
+
+      // -------------------- 2. FRICATIVES (9 ÂM) --------------------
+      {
+        id: 'f', symbol: '/f/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Labiodental', placeVi: 'Môi - Răng (Labiodental)', voicing: 'voiceless',
+        titleVi: 'Âm xát môi răng vô thanh', titleEn: 'Voiceless Labiodental Fricative',
+        airflowVi: 'Thổi ma sát qua kẽ răng & môi',
+        sampleWord: 'fish',
+        svg: {
+          lipState: 'labiodental',
+          tongue: 'M 140,196 C 162,184 192,182 220,194 C 232,204 232,240 228,272 L 152,272 C 142,250 135,214 140,196 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 131, y: 154 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi &amp; Răng (Lips &amp; Teeth):</strong> Đưa nhẹ hàm răng cửa trên chạm vào mặt trong của môi dưới.',
+          '<strong>Luồng hơi (Airflow):</strong> Thổi luồng hơi liên tục qua khe hẹp giữa răng trên và môi dưới, tạo tiếng xì ma sát đều.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Mở yên, <em>không rung</em>.'
+        ],
+        vnTip: 'Ở đầu từ, người Việt hay đọc /f/ giống chữ "ph" hai môi của tiếng Việt ("phở") mà quên chạm răng trên vào môi dưới. Đặc biệt ở cuối từ, do tiếng Việt không có âm xát răng-môi cuối âm tiết, nhiều người Việt biến /f/ thành âm tắc /p/ (ví dụ: "life" đọc thành "lai-pờ", "off" thành "óp", "knife" thành "nai-pờ", "safe" thành "sếp"). Khắc phục: Tuyệt đối KHÔNG mím hai môi chặn hơi; hãy để răng cửa trên chạm nhẹ môi dưới và đẩy luồng hơi xì gió liên tục (kể cả khi chữ viết là "-gh" như "laugh", "enough").',
+        examples: [
+          { pos: 'Đầu từ', word: 'fish', ipa: '/fɪʃ/', vi: 'con cá' },
+          { pos: 'Giữa từ', word: 'coffee', ipa: '/ˈkɒfi/', vi: 'cà phê' },
+          { pos: 'Cuối từ', word: 'life', ipa: '/laɪf/', vi: 'cuộc sống' }
+        ],
+        minimalPairs: [
+          { w1: 'fan', ipa1: '/fæn/', vi1: 'cái quạt', w2: 'van', ipa2: '/væn/', vi2: 'xe tải nhỏ' },
+          { w1: 'leaf', ipa1: '/liːf/', vi1: 'chiếc lá', w2: 'leave', ipa2: '/liːv/', vi2: 'rời đi' }
+        ]
+      },
+      {
+        id: 'v', symbol: '/v/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Labiodental', placeVi: 'Môi - Răng (Labiodental)', voicing: 'voiced',
+        titleVi: 'Âm xát môi răng hữu thanh', titleEn: 'Voiced Labiodental Fricative',
+        airflowVi: 'Ma sát môi-răng + Rung mạnh',
+        sampleWord: 'very',
+        svg: {
+          lipState: 'labiodental',
+          tongue: 'M 140,196 C 162,184 192,182 220,194 C 232,204 232,240 228,272 L 152,272 C 142,250 135,214 140,196 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 131, y: 154 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi &amp; Răng:</strong> Đặt răng cửa trên chạm nhẹ vào môi dưới giống hệt âm /f/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung mạnh</em> tạo cảm giác tê nhẹ ở môi dưới.',
+          '<strong>Luồng hơi:</strong> Đẩy hơi có tiếng thanh đi qua khe răng - môi.'
+        ],
+        vnTip: 'Lỗi cực kỳ phổ biến ở người Việt là biến âm /v/ cuối từ thành âm /p/ của tiếng Việt: ví dụ "love" đọc thành "lớp", "have" thành "hép", "five" thành "phai-pờ", "live" thành "líp", "give" thành "gíp" (do tiếng Việt chỉ có âm cuối môi duy nhất là "-p" mím hai môi chặn hơi, cộng thêm thói quen Việt hóa từ mượn như "active → ác-típ"). Cách sửa: KHÔNG mím hai môi; hãy chạm răng cửa trên lên môi dưới, giữ khe hở để luồng hơi thoát ra liên tục đồng thời rung mạnh dây thanh quản!',
+        examples: [
+          { pos: 'Đầu từ', word: 'very', ipa: '/ˈveri/', vi: 'rất' },
+          { pos: 'Giữa từ', word: 'seven', ipa: '/ˈsevn/', vi: 'số bảy' },
+          { pos: 'Cuối từ', word: 'love', ipa: '/lʌv/', vi: 'tình yêu' }
+        ],
+        minimalPairs: [
+          { w1: 'vine', ipa1: '/vaɪn/', vi1: 'cây nho', w2: 'fine', ipa2: '/faɪn/', vi2: 'tốt đẹp' },
+          { w1: 'save', ipa1: '/seɪv/', vi1: 'tiết kiệm', w2: 'safe', ipa2: '/seɪf/', vi2: 'an toàn' }
+        ]
+      },
+      {
+        id: 'theta', symbol: '/θ/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Dental', placeVi: 'Giữa hai răng (Dental)', voicing: 'voiceless',
+        titleVi: 'Âm xát răng vô thanh (Thè lưỡi)', titleEn: 'Voiceless Dental Fricative',
+        airflowVi: 'Thổi gió qua kẽ lưỡi & răng',
+        sampleWord: 'think',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 118,164 C 138,162 180,170 220,192 C 232,204 232,240 228,272 L 152,272 C 142,248 126,184 118,164 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 131, y: 162 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi &amp; Răng:</strong> Đưa đầu lưỡi (Tongue Tip) nhô nhẹ ra giữa hai hàm răng cửa trên và dưới (không cắn chặt lưỡi).',
+          '<strong>Luồng hơi:</strong> Thổi luồng hơi gió nhẹ đi qua khe hở giữa mặt trên của lưỡi và hàm răng trên.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Mở hoàn toàn, <em>không rung</em>.'
+        ],
+        vnTip: 'Tiếng Việt KHÔNG có âm này! Người Việt thường đọc sai "think" thành "thinh" (giống chữ "th" Việt) hoặc "sinh" (/s/). Bí quyết: Luôn nhìn gương thấy đầu lưỡi ló ra giữa hai răng và chỉ thổi hơi gió (không phát ra tiếng "thờ").',
+        examples: [
+          { pos: 'Đầu từ', word: 'think', ipa: '/θɪŋk/', vi: 'suy nghĩ' },
+          { pos: 'Giữa từ', word: 'healthy', ipa: '/ˈhelθi/', vi: 'khỏe mạnh' },
+          { pos: 'Cuối từ', word: 'mouth', ipa: '/maʊθ/', vi: 'cái miệng' }
+        ],
+        minimalPairs: [
+          { w1: 'think', ipa1: '/θɪŋk/', vi1: 'suy nghĩ', w2: 'sink', ipa2: '/sɪŋk/', vi2: 'chìm / bồn rửa' },
+          { w1: 'math', ipa1: '/mæθ/', vi1: 'môn toán', w2: 'mass', ipa2: '/mæs/', vi2: 'khối lượng' }
+        ]
+      },
+      {
+        id: 'eth', symbol: '/ð/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Dental', placeVi: 'Giữa hai răng (Dental)', voicing: 'voiced',
+        titleVi: 'Âm xát răng hữu thanh (Thè lưỡi rung)', titleEn: 'Voiced Dental Fricative',
+        airflowVi: 'Thổi qua răng-lưỡi + Rung',
+        sampleWord: 'this',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 118,164 C 138,162 180,170 220,192 C 232,204 232,240 228,272 L 152,272 C 142,248 126,184 118,164 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 131, y: 162 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi &amp; Răng:</strong> Đặt đầu lưỡi giữa hai hàm răng cửa giống hệt âm /θ/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung mạnh</em> tạo âm thanh giống tiếng ong vo ve.',
+          '<strong>Luồng hơi:</strong> Đẩy hơi có giọng qua kẽ lưỡi và răng trên (đầu lưỡi sẽ thấy tê rần).'
+        ],
+        vnTip: 'Xuất hiện cực kỳ nhiều trong các từ giao tiếp cơ bản: "the, this, that, there, mother, brother". Người Việt hay đọc thành "đờ, đít, đát" (chữ đ). Hãy thè nhẹ đầu lưỡi giữa hai răng và rung cổ họng thay vì bật lưỡi từ vòm miệng!',
+        examples: [
+          { pos: 'Đầu từ', word: 'this', ipa: '/ðɪs/', vi: 'cái này' },
+          { pos: 'Giữa từ', word: 'mother', ipa: '/ˈmʌðə/', vi: 'người mẹ' },
+          { pos: 'Cuối từ', word: 'breathe', ipa: '/briːð/', vi: 'hít thở' }
+        ],
+        minimalPairs: [
+          { w1: 'they', ipa1: '/ðeɪ/', vi1: 'họ', w2: 'day', ipa2: '/deɪ/', vi2: 'ngày' },
+          { w1: 'breathe', ipa1: '/briːð/', vi1: 'thở (động từ)', w2: 'breath', ipa2: '/breθ/', vi2: 'hơi thở (danh từ)' }
+        ]
+      },
+      {
+        id: 's', symbol: '/s/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Alveolar', placeVi: 'Chân răng (Alveolar)', voicing: 'voiceless',
+        titleVi: 'Âm xát chân răng vô thanh', titleEn: 'Voiceless Alveolar Fricative',
+        airflowVi: 'Xì hơi sắc qua rãnh lưỡi & lợi',
+        sampleWord: 'sun',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 138,144 C 160,148 190,168 220,192 C 232,204 232,240 228,272 L 152,272 C 142,248 134,170 138,144 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 142, y: 141 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Đưa đầu/phiến lưỡi tiến gần sát gờ lợi trên (Alveolar Ridge), chừa một rãnh cực nhỏ ở giữa.',
+          '<strong>Môi &amp; Răng:</strong> Hai hàm răng khép gần nhau, khóe miệng hơi kéo ngang (cười nhẹ).',
+          '<strong>Luồng hơi &amp; Dây thanh:</strong> Thổi hơi sắc tạo tiếng "xì" cao; dây thanh <em>không rung</em>.'
+        ],
+        vnTip: 'Giống chữ "x" trong tiếng Việt ("xinh"), nhưng người Việt thường quên bật âm /s/ ở cuối từ số nhiều hoặc chia động từ ("books", "speaks", "yes"). Hãy tập xì nhẹ ở cuối từ!',
+        examples: [
+          { pos: 'Đầu từ', word: 'sun', ipa: '/sʌn/', vi: 'mặt trời' },
+          { pos: 'Giữa từ', word: 'sister', ipa: '/ˈsɪstə/', vi: 'chị/em gái' },
+          { pos: 'Cuối từ', word: 'bus', ipa: '/bʌs/', vi: 'xe buýt' }
+        ],
+        minimalPairs: [
+          { w1: 'sip', ipa1: '/sɪp/', vi1: 'nhấp môi', w2: 'zip', ipa2: '/zɪp/', vi2: 'khóa kéo' },
+          { w1: 'see', ipa1: '/siː/', vi1: 'nhìn thấy', w2: 'she', ipa2: '/ʃiː/', vi2: 'cô ấy' }
+        ]
+      },
+      {
+        id: 'z', symbol: '/z/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Alveolar', placeVi: 'Chân răng (Alveolar)', voicing: 'voiced',
+        titleVi: 'Âm xát chân răng hữu thanh', titleEn: 'Voiced Alveolar Fricative',
+        airflowVi: 'Xát chân răng + Rung mạnh',
+        sampleWord: 'zoo',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 138,144 C 160,148 190,168 220,192 C 232,204 232,240 228,272 L 152,272 C 142,248 134,170 138,144 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 142, y: 141 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi &amp; Răng:</strong> Giữ nguyên vị trí lưỡi sát lợi như âm /s/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung mạnh</em> tạo tiếng rền "z-z-z" như tiếng ong bay.',
+          '<strong>Luồng hơi:</strong> Đẩy luồng hơi rung qua kẽ răng cửa.'
+        ],
+        vnTip: 'Người Việt hay đọc /z/ thành /s/ vô thanh, đặc biệt ở các từ cực phổ biến như "is", "his", "was", "because", "dogs" (đều kết thúc bằng /z/ chứ không phải /s/!).',
+        examples: [
+          { pos: 'Đầu từ', word: 'zoo', ipa: '/zuː/', vi: 'sở thú' },
+          { pos: 'Giữa từ', word: 'music', ipa: '/ˈmjuːzɪk/', vi: 'âm nhạc' },
+          { pos: 'Cuối từ', word: 'is', ipa: '/ɪz/', vi: 'thì / là' }
+        ],
+        minimalPairs: [
+          { w1: 'zoo', ipa1: '/zuː/', vi1: 'sở thú', w2: 'sue', ipa2: '/suː/', vi2: 'kiện tụng' },
+          { w1: 'eyes', ipa1: '/aɪz/', vi1: 'đôi mắt', w2: 'ice', ipa2: '/aɪs/', vi2: 'nước đá' }
+        ]
+      },
+      {
+        id: 'sh', symbol: '/ʃ/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Post-alveolar', placeVi: 'Sau chân răng (Post-alveolar)', voicing: 'voiceless',
+        titleVi: 'Âm xát sau chân răng vô thanh', titleEn: 'Voiceless Post-alveolar Fricative',
+        airflowVi: 'Chu môi đẩy hơi rộng qua ngạc',
+        sampleWord: 'she',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,144 C 166,136 192,158 220,188 C 232,204 232,240 228,272 L 152,272 C 142,248 138,170 148,144 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 158, y: 136 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Đưa hai môi chu tròn hướng về phía trước (như khi ra dấu "Suỵt! Giữ trật tự").',
+          '<strong>Lưỡi (Tongue):</strong> Nâng phần thân trước của lưỡi lên gần vùng sau gờ lợi (Post-alveolar).',
+          '<strong>Luồng hơi &amp; Dây thanh:</strong> Thổi luồng hơi dày, trầm ấm; dây thanh <em>không rung</em>.'
+        ],
+        vnTip: 'Người Việt hay đọc nhầm "she" (/ʃiː/) thành "see" (/siː/) do quên chu tròn môi. Hãy nhớ: /s/ thì cười nhẹ, còn /ʃ/ thì chu môi ra phía trước!',
+        examples: [
+          { pos: 'Đầu từ', word: 'she', ipa: '/ʃiː/', vi: 'cô ấy' },
+          { pos: 'Giữa từ', word: 'nation', ipa: '/ˈneɪʃn/', vi: 'quốc gia' },
+          { pos: 'Cuối từ', word: 'wash', ipa: '/wɒʃ/', vi: 'rửa / giặt' }
+        ],
+        minimalPairs: [
+          { w1: 'ship', ipa1: '/ʃɪp/', vi1: 'con tàu', w2: 'sip', ipa2: '/sɪp/', vi2: 'nhấp môi' },
+          { w1: 'shoe', ipa1: '/ʃuː/', vi1: 'chiếc giày', w2: 'sue', ipa2: '/suː/', vi2: 'kiện' }
+        ]
+      },
+      {
+        id: 'zh', symbol: '/ʒ/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Post-alveolar', placeVi: 'Sau chân răng (Post-alveolar)', voicing: 'voiced',
+        titleVi: 'Âm xát sau chân răng hữu thanh', titleEn: 'Voiced Post-alveolar Fricative',
+        airflowVi: 'Chu môi + Rung dây thanh',
+        sampleWord: 'television',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,144 C 166,136 192,158 220,188 C 232,204 232,240 228,272 L 152,272 C 142,248 138,170 148,144 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 158, y: 136 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi &amp; Lưỡi:</strong> Chu tròn môi và nâng thân lưỡi sau lợi giống hệt âm /ʃ/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung mạnh</em> tạo âm thanh trầm rền.',
+          '<strong>Luồng hơi:</strong> Đẩy luồng hơi rung qua khe ngạc và môi chu tròn.'
+        ],
+        vnTip: 'Âm này không đứng đầu từ thuần Anh mà thường nằm ở giữa các từ đuôi "-sion", "-sure" như "television, decision, usually, pleasure". Người Việt hay đọc nhầm thành /z/ hoặc /dʒ/.',
+        examples: [
+          { pos: 'Giữa từ', word: 'usually', ipa: '/ˈjuːʒuəli/', vi: 'thường xuyên' },
+          { pos: 'Giữa từ', word: 'vision', ipa: '/ˈvɪʒn/', vi: 'tầm nhìn' },
+          { pos: 'Cuối từ', word: 'beige', ipa: '/beɪʒ/', vi: 'màu be' }
+        ],
+        minimalPairs: [
+          { w1: 'measure', ipa1: '/ˈmeʒə/', vi1: 'đo lường', w2: 'mesher', ipa2: '/ˈmeʃə/', vi2: 'người đan lưới' },
+          { w1: 'beige', ipa1: '/beɪʒ/', vi1: 'màu be', w2: 'bays', ipa2: '/beɪz/', vi2: 'các vịnh' }
+        ]
+      },
+      {
+        id: 'h', symbol: '/h/', category: 'consonant', manner: 'Fricative', mannerVi: 'Âm xát (Fricative)',
+        place: 'Glottal', placeVi: 'Thanh hầu (Glottal)', voicing: 'voiceless',
+        titleVi: 'Âm xát thanh hầu vô thanh', titleEn: 'Voiceless Glottal Fricative',
+        airflowVi: 'Thổi tự do từ thanh hầu',
+        sampleWord: 'hat',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 140,200 C 162,192 192,192 220,200 C 232,210 232,242 228,272 L 152,272 C 142,250 135,216 140,200 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 242, y: 266 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Thanh hầu (Glottis):</strong> Đẩy luồng hơi nhẹ nhàng đi qua khe thanh môn đang mở hẹp ở cổ họng.',
+          '<strong>Lưỡi &amp; Môi:</strong> Thả lỏng tự nhiên, chuẩn bị sẵn cho nguyên âm đứng ngay sau nó.',
+          '<strong>Dây thanh (Vocal Cords):</strong> <em>Không rung</em> (chỉ thở hơi nhẹ như hà hơi lên kính).'
+        ],
+        vnTip: 'Giống chữ "h" trong tiếng Việt ("hoa"), nhưng lưu ý nhiều từ tiếng Anh viết chữ "h" nhưng là âm câm (không đọc /h/) như: "hour", "honest", "honor", "ghost".',
+        examples: [
+          { pos: 'Đầu từ', word: 'hat', ipa: '/hæt/', vi: 'cái mũ' },
+          { pos: 'Giữa từ', word: 'behind', ipa: '/bɪˈhaɪnd/', vi: 'phía sau' },
+          { pos: 'Đầu từ', word: 'house', ipa: '/haʊs/', vi: 'ngôi nhà' }
+        ],
+        minimalPairs: [
+          { w1: 'hat', ipa1: '/hæt/', vi1: 'cái mũ', w2: 'at', ipa2: '/æt/', vi2: 'ở tại' },
+          { w1: 'heat', ipa1: '/hiːt/', vi1: 'hơi nóng', w2: 'eat', ipa2: '/iːt/', vi2: 'ăn' }
+        ]
+      },
+
+      // -------------------- 3. AFFRICATES (2 ÂM) --------------------
+      {
+        id: 'tsh', symbol: '/tʃ/', category: 'consonant', manner: 'Affricate', mannerVi: 'Âm tắc xát (Affricate)',
+        place: 'Post-alveolar', placeVi: 'Sau chân răng (Post-alveolar)', voicing: 'voiceless',
+        titleVi: 'Âm tắc xát sau chân răng vô thanh', titleEn: 'Voiceless Post-alveolar Affricate',
+        airflowVi: 'Chặn lưỡi rồi bật xát + Chu môi',
+        sampleWord: 'chair',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,132 C 166,132 192,158 220,188 C 232,204 232,240 228,272 L 152,272 C 142,248 138,162 148,132 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 158, y: 132 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Kết hợp 2 bước (/t/ + /ʃ/):</strong> Đầu tiên, nâng đầu/thân lưỡi chạm chặt vào vùng sau chân răng để chặn hơi (giống /t/).',
+          '<strong>Môi:</strong> Chu tròn hai môi về phía trước.',
+          '<strong>Luồng hơi &amp; Dây thanh:</strong> Hạ lưỡi bật hơi xát mạnh ra ngoài; dây thanh <em>không rung</em>.'
+        ],
+        vnTip: 'Mạnh và dứt khoát hơn chữ "ch" tiếng Việt ("cha"). Khi đọc "chair", "watch", "teacher", nhớ chu môi và bật hơi gió rõ ràng, nhất là khi /tʃ/ ở cuối từ ("lunch", "much").',
+        examples: [
+          { pos: 'Đầu từ', word: 'chair', ipa: '/tʃeə/', vi: 'cái ghế' },
+          { pos: 'Giữa từ', word: 'teacher', ipa: '/ˈtiːtʃə/', vi: 'giáo viên' },
+          { pos: 'Cuối từ', word: 'watch', ipa: '/wɒtʃ/', vi: 'đồng hồ / xem' }
+        ],
+        minimalPairs: [
+          { w1: 'cheap', ipa1: '/tʃiːp/', vi1: 'rẻ tiền', w2: 'jeep', ipa2: '/dʒiːp/', vi2: 'xe jeep' },
+          { w1: 'chin', ipa1: '/tʃɪn/', vi1: 'cái cằm', w2: 'shin', ipa2: '/ʃɪn/', vi2: 'ống quyển' }
+        ]
+      },
+      {
+        id: 'dzh', symbol: '/dʒ/', category: 'consonant', manner: 'Affricate', mannerVi: 'Âm tắc xát (Affricate)',
+        place: 'Post-alveolar', placeVi: 'Sau chân răng (Post-alveolar)', voicing: 'voiced',
+        titleVi: 'Âm tắc xát sau chân răng hữu thanh', titleEn: 'Voiced Post-alveolar Affricate',
+        airflowVi: 'Chặn bật xát + Chu môi + Rung',
+        sampleWord: 'job',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,132 C 166,132 192,158 220,188 C 232,204 232,240 228,272 L 152,272 C 142,248 138,162 148,132 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 158, y: 132 }, burst: true, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Kết hợp (/d/ + /ʒ/):</strong> Chặn lưỡi tại vùng sau chân răng và chu tròn môi giống âm /tʃ/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> Khép lại và <em>rung mạnh</em> ngay lúc bật lưỡi.',
+          '<strong>Luồng hơi:</strong> Bật âm thanh hữu thanh dày, trầm ấm ra ngoài.'
+        ],
+        vnTip: 'Người Việt hay đọc "job", "just", "June" thành âm "d/gi" nhẹ của tiếng Việt hoặc đọc thành /tʃ/ vô thanh. Hãy chu môi và dồn lực làm rung dây thanh quản!',
+        examples: [
+          { pos: 'Đầu từ', word: 'job', ipa: '/dʒɒb/', vi: 'công việc' },
+          { pos: 'Giữa từ', word: 'enjoy', ipa: '/ɪnˈdʒɔɪ/', vi: 'tận hưởng' },
+          { pos: 'Cuối từ', word: 'page', ipa: '/peɪdʒ/', vi: 'trang giấy' }
+        ],
+        minimalPairs: [
+          { w1: 'joke', ipa1: '/dʒəʊk/', vi1: 'trò đùa', w2: 'choke', ipa2: '/tʃəʊk/', vi2: 'nghẹn thở' },
+          { w1: 'age', ipa1: '/eɪdʒ/', vi1: 'tuổi tác', w2: 'H', ipa2: '/eɪtʃ/', vi2: 'chữ H' }
+        ]
+      },
+
+      // -------------------- 4. NASALS (3 ÂM) --------------------
+      {
+        id: 'm', symbol: '/m/', category: 'consonant', manner: 'Nasal', mannerVi: 'Âm mũi (Nasal)',
+        place: 'Bilabial', placeVi: 'Hai môi (Bilabial)', voicing: 'voiced',
+        titleVi: 'Âm mũi hai môi hữu thanh', titleEn: 'Voiced Bilabial Nasal',
+        airflowVi: 'Chặn miệng -> Hơi thoát qua mũi',
+        sampleWord: 'man',
+        svg: {
+          lipState: 'closed',
+          tongue: 'M 138,194 C 160,182 192,180 220,194 C 232,204 232,240 228,272 L 152,272 C 142,250 134,214 138,194 Z',
+          velum: 'M 210,129 C 224,146 234,158 242,166',
+          articulationPoint: { x: 114, y: 163 }, burst: false, nasal: true, oral: false
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Khép kín hai môi lại để chặn hoàn toàn đường hơi qua miệng.',
+          '<strong>Ngạc mềm (Velum):</strong> Hạ thấp xuống để mở lối thông lên khoang mũi.',
+          '<strong>Luồng hơi &amp; Dây thanh:</strong> Dây thanh <em>rung</em>, đẩy âm thanh ngân vang qua mũi ("m-m-m").'
+        ],
+        vnTip: 'Giống chữ "m" tiếng Việt. Lưu ý duy nhất: khi /m/ đứng cuối từ ("time", "home", "name"), hãy nhớ khép kín hai môi lại để kết thúc từ, tránh để miệng mở hờ.',
+        examples: [
+          { pos: 'Đầu từ', word: 'man', ipa: '/mæn/', vi: 'đàn ông' },
+          { pos: 'Giữa từ', word: 'summer', ipa: '/ˈsʌmə/', vi: 'mùa hè' },
+          { pos: 'Cuối từ', word: 'time', ipa: '/taɪm/', vi: 'thời gian' }
+        ],
+        minimalPairs: [
+          { w1: 'map', ipa1: '/mæp/', vi1: 'bản đồ', w2: 'nap', ipa2: '/næp/', vi2: 'giấc ngủ ngắn' },
+          { w1: 'some', ipa1: '/sʌm/', vi1: 'một vài', w2: 'sun', ipa2: '/sʌn/', vi2: 'mặt trời' }
+        ]
+      },
+      {
+        id: 'n', symbol: '/n/', category: 'consonant', manner: 'Nasal', mannerVi: 'Âm mũi (Nasal)',
+        place: 'Alveolar', placeVi: 'Chân răng (Alveolar)', voicing: 'voiced',
+        titleVi: 'Âm mũi chân răng hữu thanh', titleEn: 'Voiced Alveolar Nasal',
+        airflowVi: 'Lưỡi chặn lợi -> Hơi qua mũi',
+        sampleWord: 'no',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 140,136 C 158,154 188,172 220,192 C 232,204 232,240 228,272 L 152,272 C 142,246 134,166 140,136 Z',
+          velum: 'M 210,129 C 224,146 234,158 242,166',
+          articulationPoint: { x: 142, y: 135 }, burst: false, nasal: true, oral: false
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Nâng đầu lưỡi chạm chặt vào gờ lợi trên (Alveolar Ridge) để chặn hơi ở miệng.',
+          '<strong>Ngạc mềm (Velum):</strong> Hạ xuống mở đường thông lên khoang mũi.',
+          '<strong>Luồng hơi &amp; Dây thanh:</strong> Dây thanh <em>rung</em>, luồng hơi ngân qua mũi.'
+        ],
+        vnTip: 'Người nói giọng địa phương Việt Nam hay nhầm /n/ với /l/ ("no" thành "lô"). Hãy giữ chặt đầu lưỡi trên gờ lợi để không cho hơi thoát qua hai bên mép lưỡi như âm /l/.',
+        examples: [
+          { pos: 'Đầu từ', word: 'no', ipa: '/nəʊ/', vi: 'không' },
+          { pos: 'Giữa từ', word: 'sunny', ipa: '/ˈsʌni/', vi: 'có nắng' },
+          { pos: 'Cuối từ', word: 'ten', ipa: '/ten/', vi: 'số mười' }
+        ],
+        minimalPairs: [
+          { w1: 'night', ipa1: '/naɪt/', vi1: 'ban đêm', w2: 'light', ipa2: '/laɪt/', vi2: 'ánh sáng' },
+          { w1: 'thin', ipa1: '/θɪn/', vi1: 'gầy / mỏng', w2: 'thing', ipa2: '/θɪŋ/', vi2: 'đồ vật' }
+        ]
+      },
+      {
+        id: 'ng', symbol: '/ŋ/', category: 'consonant', manner: 'Nasal', mannerVi: 'Âm mũi (Nasal)',
+        place: 'Velar', placeVi: 'Ngạc mềm (Velar)', voicing: 'voiced',
+        titleVi: 'Âm mũi ngạc mềm hữu thanh', titleEn: 'Voiced Velar Nasal',
+        airflowVi: 'Gốc lưỡi chặn -> Hơi qua mũi',
+        sampleWord: 'sing',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 146,198 C 172,190 198,136 218,140 C 234,150 232,230 228,272 L 152,272 C 142,248 138,214 146,198 Z',
+          velum: 'M 210,129 C 224,146 234,158 242,166',
+          articulationPoint: { x: 216, y: 138 }, burst: false, nasal: true, oral: false
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Nâng cuống/gốc lưỡi chạm vào ngạc mềm (Velum), đầu lưỡi hạ thấp tự nhiên.',
+          '<strong>Ngạc mềm (Velum):</strong> Hạ xuống mở đường thông lên mũi.',
+          '<strong>Luồng hơi &amp; Dây thanh:</strong> Dây thanh <em>rung</em>, luồng hơi ngân vang qua khoang mũi.'
+        ],
+        vnTip: 'Chính là âm đầu "ng/ngh" đặc trưng nhất của tiếng Việt (như trong [ŋɛː.ɔ] hay họ Nguyễn) và âm cuối "ng" ("sông, ông"). Trong tiếng Anh, /ŋ/ chỉ đứng giữa và cuối từ: đuôi "-ng" trong "sing, singer" chỉ đọc là /ŋ/ (KHÔNG bật thêm /ɡ/), trừ các từ gốc có "-ger/-gle" như "finger, single".',
+        examples: [
+          { pos: 'Giữa từ', word: 'singer', ipa: '/ˈsɪŋə/', vi: 'ca sĩ' },
+          { pos: 'Giữa từ', word: 'finger', ipa: '/ˈfɪŋɡə/', vi: 'ngón tay' },
+          { pos: 'Cuối từ', word: 'sing', ipa: '/sɪŋ/', vi: 'hát' }
+        ],
+        minimalPairs: [
+          { w1: 'sing', ipa1: '/sɪŋ/', vi1: 'hát', w2: 'sin', ipa2: '/sɪn/', vi2: 'tội lỗi' },
+          { w1: 'wing', ipa1: '/wɪŋ/', vi1: 'đôi cánh', w2: 'win', ipa2: '/wɪn/', vi2: 'chiến thắng' }
+        ]
+      },
+
+      // -------------------- 5. LATERAL & APPROXIMANTS (4 ÂM) --------------------
+      {
+        id: 'l', symbol: '/l/', category: 'consonant', manner: 'Lateral Approximant', mannerVi: 'Âm bên (Lateral)',
+        place: 'Alveolar', placeVi: 'Chân răng (Alveolar)', voicing: 'voiced',
+        titleVi: 'Âm bên chân răng hữu thanh', titleEn: 'Voiced Alveolar Lateral Approximant',
+        airflowVi: 'Hơi thoát qua 2 bên mép lưỡi',
+        sampleWord: 'love',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 140,136 C 162,168 190,180 220,192 C 232,204 232,240 228,272 L 152,272 C 142,246 134,166 140,136 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 142, y: 136 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Đặt đầu lưỡi chạm vào gờ lợi trên (Alveolar Ridge), nhưng hạ thấp hai bên mép lưỡi.',
+          '<strong>Luồng hơi (Airflow):</strong> Luồng hơi đi vòng qua hai bên sườn lưỡi để thoát ra ngoài miệng.',
+          '<strong>Dây thanh (Vocal Cords):</strong> <em>Rung</em> liên tục.'
+        ],
+        vnTip: 'Người Việt hay đọc sai "Dark L" ở cuối từ (như "call", "feel", "school") thành âm "u/ồ" mà quên đưa đầu lưỡi chạm lên lợi trên! Hãy tập chạm đầu lưỡi lên lợi ở cuối từ "ball", "milk".',
+        examples: [
+          { pos: 'Đầu từ', word: 'love', ipa: '/lʌv/', vi: 'yêu' },
+          { pos: 'Giữa từ', word: 'yellow', ipa: '/ˈjeləʊ/', vi: 'màu vàng' },
+          { pos: 'Cuối từ', word: 'ball', ipa: '/bɔːl/', vi: 'quả bóng' }
+        ],
+        minimalPairs: [
+          { w1: 'light', ipa1: '/laɪt/', vi1: 'ánh sáng', w2: 'right', ipa2: '/raɪt/', vi2: 'đúng / bên phải' },
+          { w1: 'fly', ipa1: '/flaɪ/', vi1: 'bay', w2: 'fry', ipa2: '/fraɪ/', vi2: 'chiên rán' }
+        ]
+      },
+      {
+        id: 'r', symbol: '/r/', category: 'consonant', manner: 'Approximant', mannerVi: 'Âm tiếp cận (Approximant)',
+        place: 'Post-alveolar', placeVi: 'Sau chân răng (Post-alveolar)', voicing: 'voiced',
+        titleVi: 'Âm tiếp cận sau chân răng hữu thanh', titleEn: 'Voiced Post-alveolar Approximant',
+        airflowVi: 'Lưỡi cuộn cong không chạm vòm',
+        sampleWord: 'red',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 154,152 C 170,144 194,162 220,188 C 232,204 232,240 228,272 L 152,272 C 142,248 142,174 154,152 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 158, y: 146 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Cuộn cong đầu lưỡi hướng lên vùng sau chân răng, nhưng <strong>tuyệt đối không chạm</strong> vào vòm miệng.',
+          '<strong>Môi (Lips):</strong> Hơi chu tròn nhẹ về phía trước.',
+          '<strong>Dây thanh (Vocal Cords):</strong> <em>Rung</em> trầm ấm.'
+        ],
+        vnTip: 'Khác hoàn toàn chữ "r" rung đầu lưỡi trong tiếng Việt! Âm /r/ tiếng Anh êm ái, đầu lưỡi lơ lửng không chạm vòm miệng. Trong giọng Anh-Mỹ (US), /r/ được đọc cả ở cuối từ ("car", "water"), còn giọng Anh-Anh (UK) thường lược bỏ /r/ cuối.',
+        examples: [
+          { pos: 'Đầu từ', word: 'red', ipa: '/red/', vi: 'màu đỏ' },
+          { pos: 'Giữa từ', word: 'sorry', ipa: '/ˈsɒri/', vi: 'xin lỗi' },
+          { pos: 'Cuối (US)', word: 'car', ipa: '/kɑːr/', vi: 'xe hơi' }
+        ],
+        minimalPairs: [
+          { w1: 'read', ipa1: '/riːd/', vi1: 'đọc', w2: 'lead', ipa2: '/liːd/', vi2: 'dẫn dắt' },
+          { w1: 'pray', ipa1: '/preɪ/', vi1: 'cầu nguyện', w2: 'play', ipa2: '/pleɪ/', vi2: 'chơi' }
+        ]
+      },
+      {
+        id: 'w', symbol: '/w/', category: 'consonant', manner: 'Approximant', mannerVi: 'Âm tiếp cận (Approximant)',
+        place: 'Bilabial', placeVi: 'Hai môi - Ngạc (Labio-velar)', voicing: 'voiced',
+        titleVi: 'Âm tiếp cận môi ngạc hữu thanh', titleEn: 'Voiced Labio-velar Approximant',
+        airflowVi: 'Chu môi tròn rồi mở nhanh',
+        sampleWord: 'we',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,196 C 174,184 202,154 222,160 C 234,172 232,234 228,272 L 152,272 C 142,248 140,214 148,196 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 102, y: 164 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Chu tròn hai môi thật nhỏ về phía trước (như chuẩn bị huýt sáo), sau đó mở nhanh sang nguyên âm tiếp theo.',
+          '<strong>Lưỡi (Tongue):</strong> Nâng nhẹ gốc lưỡi về phía ngạc mềm.',
+          '<strong>Dây thanh (Vocal Cords):</strong> <em>Rung</em> liên tục.'
+        ],
+        vnTip: 'Nhiều người miền Nam hay đọc /w/ thành /v/ ("we" đọc thành "vi", "water" thành "vó-tờ"). Hãy nhớ: /w/ chu tròn hai môi và KHÔNG bao giờ để răng trên chạm môi dưới!',
+        examples: [
+          { pos: 'Đầu từ', word: 'we', ipa: '/wiː/', vi: 'chúng tôi' },
+          { pos: 'Giữa từ', word: 'away', ipa: '/əˈweɪ/', vi: 'rời xa' },
+          { pos: 'Đầu từ', word: 'water', ipa: '/ˈwɔːtə/', vi: 'nước' }
+        ],
+        minimalPairs: [
+          { w1: 'wet', ipa1: '/wet/', vi1: 'ẩm ướt', w2: 'vet', ipa2: '/vet/', vi2: 'bác sĩ thú y' },
+          { w1: 'wine', ipa1: '/waɪn/', vi1: 'rượu vang', w2: 'vine', ipa2: '/vaɪn/', vi2: 'cây nho' }
+        ]
+      },
+      {
+        id: 'j', symbol: '/j/', category: 'consonant', manner: 'Approximant', mannerVi: 'Âm tiếp cận (Approximant)',
+        place: 'Palatal', placeVi: 'Ngạc cứng (Palatal)', voicing: 'voiced',
+        titleVi: 'Âm tiếp cận ngạc cứng hữu thanh', titleEn: 'Voiced Palatal Approximant',
+        airflowVi: 'Nâng giữa lưỡi lên ngạc cứng',
+        sampleWord: 'yes',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 142,186 C 164,142 188,138 214,172 C 230,192 232,238 228,272 L 152,272 C 142,248 136,208 142,186 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 136 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Lưỡi (Tongue):</strong> Nâng phần giữa thân lưỡi lên gần vòm ngạc cứng (Hard Palate), đầu lưỡi hạ sau răng dưới.',
+          '<strong>Môi (Lips):</strong> Khóe miệng hơi kéo ngang như khi phát âm /iː/.',
+          '<strong>Dây thanh (Vocal Cords):</strong> <em>Rung</em> rồi lướt nhanh sang nguyên âm sau.'
+        ],
+        vnTip: 'Ký hiệu IPA là /j/ nhưng phát âm giống chữ "y/d" nhẹ tiếng Việt (như trong "yêu"), KHÔNG phải chữ "j" trong "job"! Thường xuất hiện ở chữ "y" ("yes, you") và ẩn trong chữ "u" ("music /ˈmjuːzɪk/", "student").',
+        examples: [
+          { pos: 'Đầu từ', word: 'yes', ipa: '/jes/', vi: 'vâng / có' },
+          { pos: 'Đầu từ', word: 'you', ipa: '/juː/', vi: 'bạn' },
+          { pos: 'Giữa từ', word: 'music', ipa: '/ˈmjuːzɪk/', vi: 'âm nhạc' }
+        ],
+        minimalPairs: [
+          { w1: 'yet', ipa1: '/jet/', vi1: 'chưa / tuy nhiên', w2: 'jet', ipa2: '/dʒet/', vi2: 'máy bay phản lực' },
+          { w1: 'use', ipa1: '/juːz/', vi1: 'sử dụng', w2: 'juice', ipa2: '/dʒuːs/', vi2: 'nước ép' }
+        ]
+      },
+
+      // -------------------- 6. MONOPHTHONGS (12 ÂM) --------------------
+      {
+        id: 'i-long', symbol: '/iː/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn dài)',
+        place: 'Front-Close', placeVi: 'Trước - Khép (Front Close)', voicing: 'voiced',
+        titleVi: 'Nguyên âm i dài (Căng môi)', titleEn: 'Close Front Unrounded Vowel',
+        airflowVi: 'Thoát tự do + Rung dây thanh',
+        sampleWord: 'see',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 140,180 C 162,140 190,142 216,178 C 230,196 232,238 228,272 L 152,272 C 142,248 135,202 140,180 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 140 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Kéo căng hai khóe miệng sang hai bên như đang mỉm cười tươi.',
+          '<strong>Lưỡi (Tongue):</strong> Nâng thân trước lưỡi lên cao sát ngạc cứng, cơ lưỡi căng.',
+          '<strong>Độ dài &amp; Dây thanh:</strong> Kéo dài hơi rõ rệt (khoảng 1.5 - 2 nhịp), dây thanh <em>rung</em>.'
+        ],
+        vnTip: 'Giống chữ "i" tiếng Việt nhưng căng cơ miệng và kéo dài hơi hơn. Hãy phân biệt thật rõ với âm /ɪ/ ngắn để không nhầm "sheep" (con cừu) với "ship" (con tàu), hay "beach" với từ nhạy cảm!',
+        examples: [
+          { pos: 'Đầu từ', word: 'eat', ipa: '/iːt/', vi: 'ăn' },
+          { pos: 'Giữa từ', word: 'sheep', ipa: '/ʃiːp/', vi: 'con cừu' },
+          { pos: 'Cuối từ', word: 'see', ipa: '/siː/', vi: 'nhìn thấy' }
+        ],
+        minimalPairs: [
+          { w1: 'sheep', ipa1: '/ʃiːp/', vi1: 'con cừu', w2: 'ship', ipa2: '/ʃɪp/', vi2: 'con tàu' },
+          { w1: 'leave', ipa1: '/liːv/', vi1: 'rời đi', w2: 'live', ipa2: '/lɪv/', vi2: 'sinh sống' }
+        ]
+      },
+      {
+        id: 'i-short', symbol: '/ɪ/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn ngắn)',
+        place: 'Front-Mid', placeVi: 'Trước - Hơi mở (Near-close)', voicing: 'voiced',
+        titleVi: 'Nguyên âm i ngắn (Thả lỏng)', titleEn: 'Near-close Near-front Unrounded Vowel',
+        airflowVi: 'Thoát nhanh + Thả lỏng miệng',
+        sampleWord: 'sit',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 142,188 C 164,158 192,160 218,186 C 230,202 232,238 228,272 L 152,272 C 142,248 136,208 142,188 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 158 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Thả lỏng tự nhiên, KHÔNG kéo căng khóe miệng như /iː/.',
+          '<strong>Lưỡi (Tongue):</strong> Hạ thấp hơn /iː/ một chút và lùi nhẹ về giữa.',
+          '<strong>Độ dài:</strong> Phát âm dứt khoát, ngắn gọn (âm thanh nghe hơi lai giữa "i" và "ê" nhẹ).'
+        ],
+        vnTip: 'Người Việt hay đọc /ɪ/ giống hệt /iː/ tiếng Việt khiến "sit" nghe thành "seat". Bí quyết: Thả lỏng toàn bộ cơ mặt, hạ cằm xuống một chút và bật ngắn dứt khoát!',
+        examples: [
+          { pos: 'Đầu từ', word: 'it', ipa: '/ɪt/', vi: 'nó' },
+          { pos: 'Giữa từ', word: 'sit', ipa: '/sɪt/', vi: 'ngồi' },
+          { pos: 'Cuối từ', word: 'happy', ipa: '/ˈhæpi/', vi: 'hạnh phúc' }
+        ],
+        minimalPairs: [
+          { w1: 'sit', ipa1: '/sɪt/', vi1: 'ngồi', w2: 'seat', ipa2: '/siːt/', vi2: 'chỗ ngồi' },
+          { w1: 'bin', ipa1: '/bɪn/', vi1: 'thùng rác', w2: 'bean', ipa2: '/biːn/', vi2: 'hạt đậu' }
+        ]
+      },
+      {
+        id: 'e', symbol: '/e/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn ngắn)',
+        place: 'Front-Mid', placeVi: 'Trước - Trung bình (Mid Front)', voicing: 'voiced',
+        titleVi: 'Nguyên âm e ngắn', titleEn: 'Open-mid Front Unrounded Vowel',
+        airflowVi: 'Thoát tự do + Miệng mở vừa',
+        sampleWord: 'bed',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 142,194 C 164,170 194,172 220,192 C 232,206 232,240 228,272 L 152,272 C 142,248 136,212 142,194 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 170 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi &amp; Hàm:</strong> Mở miệng độ rộng trung bình (lớn hơn /ɪ/ nhưng nhỏ hơn /æ/).',
+          '<strong>Lưỡi (Tongue):</strong> Đặt lưỡi ở độ cao trung bình, đầu lưỡi chạm nhẹ chân răng cửa dưới.',
+          '<strong>Độ dài:</strong> Ngắn, gọn và rõ nét.'
+        ],
+        vnTip: 'Khá giống âm "e" ngắn trong tiếng Việt ("em"), nhưng không mở miệng quá rộng như âm /æ/ ("cat"). Phân biệt rõ "men" (/men/) và "man" (/mæn/).',
+        examples: [
+          { pos: 'Đầu từ', word: 'egg', ipa: '/eɡ/', vi: 'quả trứng' },
+          { pos: 'Giữa từ', word: 'bed', ipa: '/bed/', vi: 'cái giường' },
+          { pos: 'Giữa từ', word: 'head', ipa: '/hed/', vi: 'cái đầu' }
+        ],
+        minimalPairs: [
+          { w1: 'men', ipa1: '/men/', vi1: 'những người đàn ông', w2: 'man', ipa2: '/mæn/', vi2: 'một người đàn ông' },
+          { w1: 'pen', ipa1: '/pen/', vi1: 'cây bút', w2: 'pan', ipa2: '/pæn/', vi2: 'cái chảo' }
+        ]
+      },
+      {
+        id: 'ae', symbol: '/æ/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn ngắn/bẹt)',
+        place: 'Front-Open', placeVi: 'Trước - Mở rộng (Near-open Front)', voicing: 'voiced',
+        titleVi: 'Nguyên âm a bẹt (A-E)', titleEn: 'Near-open Front Unrounded Vowel',
+        airflowVi: 'Hạ cằm mở rộng + Kéo ngang môi',
+        sampleWord: 'cat',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 140,206 C 164,192 194,192 220,204 C 232,216 232,244 228,272 L 152,272 C 142,252 135,222 140,206 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 192 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Hàm &amp; Môi:</strong> Hạ cằm xuống thấp để mở rộng miệng theo chiều dọc, đồng thời kéo căng hai khóe miệng sang hai bên.',
+          '<strong>Lưỡi (Tongue):</strong> Đè thấp thân lưỡi sát sàn miệng, đầu lưỡi tì nhẹ vào chân răng dưới.',
+          '<strong>Âm thanh:</strong> Phát âm lai giữa "a" và "e" (còn gọi là âm a-bẹt).'
+        ],
+        vnTip: 'Tiếng Việt không có âm này nên người Việt thường đọc "cat", "bad", "apple" thành âm "e" thường (/e/) hoặc "a" tròn. Hãy há miệng rộng (đút vừa 2 ngón tay) và kéo khóe miệng sang hai bên!',
+        examples: [
+          { pos: 'Đầu từ', word: 'apple', ipa: '/ˈæpl/', vi: 'quả táo' },
+          { pos: 'Giữa từ', word: 'cat', ipa: '/kæt/', vi: 'con mèo' },
+          { pos: 'Giữa từ', word: 'happy', ipa: '/ˈhæpi/', vi: 'hạnh phúc' }
+        ],
+        minimalPairs: [
+          { w1: 'bad', ipa1: '/bæd/', vi1: 'tệ / xấu', w2: 'bed', ipa2: '/bed/', vi2: 'cái giường' },
+          { w1: 'bag', ipa1: '/bæɡ/', vi1: 'cái túi', w2: 'beg', ipa2: '/beɡ/', vi2: 'cầu xin' }
+        ]
+      },
+      {
+        id: 'a-long', symbol: '/ɑː/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn dài)',
+        place: 'Back-Open', placeVi: 'Sau - Mở rộng (Open Back)', voicing: 'voiced',
+        titleVi: 'Nguyên âm a dài (Mở sâu)', titleEn: 'Open Back Unrounded Vowel',
+        airflowVi: 'Mở rộng họng + Kéo dài hơi',
+        sampleWord: 'car',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 148,210 C 172,204 202,202 224,208 C 234,218 232,246 228,272 L 152,272 C 142,252 140,224 148,210 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 202 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Hàm &amp; Môi:</strong> Mở rộng miệng tự nhiên như khi bác sĩ bảo "Há miệng nói Aaa", môi không tròn.',
+          '<strong>Lưỡi (Tongue):</strong> Hạ thấp toàn bộ lưỡi và kéo lùi nhẹ về phía sau.',
+          '<strong>Độ dài:</strong> Kéo dài âm thanh trầm ấm từ khoang họng.'
+        ],
+        vnTip: 'Giống âm "a" sâu trong tiếng Việt khi ngáp, kéo dài hơi. Lưu ý đừng đọc ngắn cụt như /ʌ/ ("cup") mà hãy mở rộng họng kéo dài ("car", "father", "heart").',
+        examples: [
+          { pos: 'Đầu từ', word: 'arm', ipa: '/ɑːm/', vi: 'cánh tay' },
+          { pos: 'Giữa từ', word: 'father', ipa: '/ˈfɑːðə/', vi: 'người cha' },
+          { pos: 'Cuối từ', word: 'car', ipa: '/kɑː/', vi: 'xe ô tô' }
+        ],
+        minimalPairs: [
+          { w1: 'heart', ipa1: '/hɑːt/', vi1: 'trái tim', w2: 'hut', ipa2: '/hʌt/', vi2: 'túp lều' },
+          { w1: 'march', ipa1: '/mɑːtʃ/', vi1: 'tháng Ba', w2: 'much', ipa2: '/mʌtʃ/', vi2: 'nhiều' }
+        ]
+      },
+      {
+        id: 'o-short', symbol: '/ɒ/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn ngắn)',
+        place: 'Back-Open', placeVi: 'Sau - Mở tròn môi (Open Back Rounded)', voicing: 'voiced',
+        titleVi: 'Nguyên âm o ngắn (Anh-Anh)', titleEn: 'Open Back Rounded Vowel',
+        airflowVi: 'Mở hàm + Tròn môi nhẹ',
+        sampleWord: 'hot',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,206 C 172,198 202,194 224,202 C 234,214 232,244 228,272 L 152,272 C 142,250 140,222 148,206 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 194 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Hàm &amp; Môi:</strong> Hạ thấp cằm mở miệng rộng, đồng thời hơi khum tròn hai môi.',
+          '<strong>Lưỡi (Tongue):</strong> Kéo lưỡi lùi về phía sau và hạ thấp.',
+          '<strong>Độ dài:</strong> Phát âm ngắn, gọn.'
+        ],
+        vnTip: 'Trong giọng Anh-Anh (UK), "hot, dog, box" đọc là /ɒ/ (o ngắn). Còn trong giọng Anh-Mỹ (US), âm này thường mở rộng thành /ɑː/ (nghe hơi giống "hat, dag, bax").',
+        examples: [
+          { pos: 'Đầu từ', word: 'on', ipa: '/ɒn/', vi: 'ở trên' },
+          { pos: 'Giữa từ', word: 'hot', ipa: '/hɒt/', vi: 'nóng' },
+          { pos: 'Giữa từ', word: 'dog', ipa: '/dɒɡ/', vi: 'con chó' }
+        ],
+        minimalPairs: [
+          { w1: 'cot', ipa1: '/kɒt/', vi1: 'cái cũi', w2: 'caught', ipa2: '/kɔːt/', vi2: 'đã bắt được' },
+          { w1: 'not', ipa1: '/nɒt/', vi1: 'không', w2: 'nut', ipa2: '/nʌt/', vi2: 'quả hạch' }
+        ]
+      },
+      {
+        id: 'o-long', symbol: '/ɔː/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn dài)',
+        place: 'Back-Mid', placeVi: 'Sau - Tròn môi (Open-mid Back)', voicing: 'voiced',
+        titleVi: 'Nguyên âm o dài (Tròn môi sâu)', titleEn: 'Open-mid Back Rounded Vowel',
+        airflowVi: 'Chu môi tròn sâu + Kéo dài',
+        sampleWord: 'door',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,198 C 172,186 202,178 224,188 C 234,204 232,240 228,272 L 152,272 C 142,248 140,216 148,198 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 180 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Chu tròn hai môi và đẩy nhẹ về phía trước (tròn hơn /ɒ/).',
+          '<strong>Lưỡi (Tongue):</strong> Kéo lưỡi về phía sau và nâng lên độ cao trung bình.',
+          '<strong>Độ dài:</strong> Kéo dài hơi rõ rệt.'
+        ],
+        vnTip: 'Âm thanh nghe sâu và tròn hơn chữ "o" tiếng Việt, hơi hướng về "ô" nhẹ. Đừng quên kéo dài hơi ở các từ như "call", "walk", "sport", "water".',
+        examples: [
+          { pos: 'Đầu từ', word: 'all', ipa: '/ɔːl/', vi: 'tất cả' },
+          { pos: 'Giữa từ', word: 'sport', ipa: '/spɔːt/', vi: 'thể thao' },
+          { pos: 'Cuối từ', word: 'saw', ipa: '/sɔː/', vi: 'đã nhìn thấy' }
+        ],
+        minimalPairs: [
+          { w1: 'port', ipa1: '/pɔːt/', vi1: 'cảng biển', w2: 'pot', ipa2: '/pɒt/', vi2: 'cái nồi' },
+          { w1: 'walk', ipa1: '/wɔːk/', vi1: 'đi bộ', w2: 'work', ipa2: '/wɜːk/', vi2: 'làm việc' }
+        ]
+      },
+      {
+        id: 'u-short', symbol: '/ʊ/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn ngắn)',
+        place: 'Back-Mid', placeVi: 'Sau - Hơi khép (Near-close Back)', voicing: 'voiced',
+        titleVi: 'Nguyên âm u ngắn (Thả lỏng)', titleEn: 'Near-close Near-back Rounded Vowel',
+        airflowVi: 'Môi khum nhẹ + Phát ngắn',
+        sampleWord: 'book',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,190 C 172,172 202,160 224,174 C 234,192 232,238 228,272 L 152,272 C 142,248 140,210 148,190 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 162 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Thả lỏng môi, chỉ hơi khum nhẹ (KHÔNG chu chặt môi như /uː/).',
+          '<strong>Lưỡi (Tongue):</strong> Kéo lưỡi về phía sau, nâng lên mức trung bình-cao.',
+          '<strong>Độ dài:</strong> Bật ngắn và dứt khoát (âm nghe hơi lai giữa "u" và "ư" nhẹ).'
+        ],
+        vnTip: 'Người Việt hay đọc "book", "good", "look" thành "búc, gút, lúc" (kéo dài và chu môi quá mức). Hãy thả lỏng môi và đọc ngắn gọn như "bưk, gưd"!',
+        examples: [
+          { pos: 'Giữa từ', word: 'book', ipa: '/bʊk/', vi: 'quyển sách' },
+          { pos: 'Giữa từ', word: 'good', ipa: '/ɡʊd/', vi: 'tốt' },
+          { pos: 'Giữa từ', word: 'put', ipa: '/pʊt/', vi: 'đặt / để' }
+        ],
+        minimalPairs: [
+          { w1: 'pull', ipa1: '/pʊl/', vi1: 'kéo', w2: 'pool', ipa2: '/puːl/', vi2: 'hồ bơi' },
+          { w1: 'full', ipa1: '/fʊl/', vi1: 'đầy', w2: 'fool', ipa2: '/fuːl/', vi2: 'kẻ ngốc' }
+        ]
+      },
+      {
+        id: 'u-long', symbol: '/uː/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn dài)',
+        place: 'Back-Close', placeVi: 'Sau - Khép tròn môi (Close Back)', voicing: 'voiced',
+        titleVi: 'Nguyên âm u dài (Chu môi căng)', titleEn: 'Close Back Rounded Vowel',
+        airflowVi: 'Chu môi tròn nhỏ + Kéo dài',
+        sampleWord: 'food',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,186 C 172,164 202,146 224,160 C 234,182 232,236 228,272 L 152,272 C 142,248 140,206 148,186 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 148 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Chu tròn hai môi thật chặt và đẩy về phía trước (như đang thổi sáo).',
+          '<strong>Lưỡi (Tongue):</strong> Nâng gốc lưỡi lên cao sát ngạc mềm.',
+          '<strong>Độ dài:</strong> Kéo dài hơi rõ rệt.'
+        ],
+        vnTip: 'Giống âm "u" tiếng Việt nhưng môi chu căng và kéo dài hơn. Phân biệt kỹ "pool" (/puːl/) với "pull" (/pʊl/).',
+        examples: [
+          { pos: 'Giữa từ', word: 'food', ipa: '/fuːd/', vi: 'thức ăn' },
+          { pos: 'Giữa từ', word: 'moon', ipa: '/muːn/', vi: 'mặt trăng' },
+          { pos: 'Cuối từ', word: 'blue', ipa: '/bluː/', vi: 'màu xanh dương' }
+        ],
+        minimalPairs: [
+          { w1: 'suit', ipa1: '/suːt/', vi1: 'bộ com-lê', w2: 'soot', ipa2: '/sʊt/', vi2: 'bồ hóng' },
+          { w1: 'shoe', ipa1: '/ʃuː/', vi1: 'chiếc giày', w2: 'show', ipa2: '/ʃəʊ/', vi2: 'trình diễn' }
+        ]
+      },
+      {
+        id: 'uh', symbol: '/ʌ/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn ngắn)',
+        place: 'Central-Open', placeVi: 'Giữa - Hơi mở (Open-mid Central)', voicing: 'voiced',
+        titleVi: 'Nguyên âm ă / â ngắn (Mở trung tâm)', titleEn: 'Open-mid Back Unrounded Vowel',
+        airflowVi: 'Bật ngắn từ giữa khoang miệng',
+        sampleWord: 'cup',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 142,198 C 166,182 196,182 220,196 C 232,208 232,240 228,272 L 152,272 C 142,248 136,214 142,198 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 182 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi &amp; Hàm:</strong> Mở miệng vừa phải, thả lỏng môi hoàn toàn.',
+          '<strong>Lưỡi (Tongue):</strong> Đặt lưỡi ở vị trí trung tâm, hơi hạ thấp.',
+          '<strong>Độ dài:</strong> Bật ngắn, dứt khoát từ bụng/họng (âm nghe lai giữa "ă" và "â" tiếng Việt).'
+        ],
+        vnTip: 'Rất giống chữ "ă/â" ngắn trong tiếng Việt ("ăn, cân"). Chú ý các từ viết chữ "o" hoặc "ou" nhưng lại đọc là /ʌ/ như: "love, come, mother, money, country, young"!',
+        examples: [
+          { pos: 'Đầu từ', word: 'up', ipa: '/ʌp/', vi: 'lên trên' },
+          { pos: 'Giữa từ', word: 'cup', ipa: '/kʌp/', vi: 'cái cốc' },
+          { pos: 'Giữa từ', word: 'love', ipa: '/lʌv/', vi: 'tình yêu' }
+        ],
+        minimalPairs: [
+          { w1: 'cup', ipa1: '/kʌp/', vi1: 'cái cốc', w2: 'cap', ipa2: '/kæp/', vi2: 'mũ lưỡi trai' },
+          { w1: 'cut', ipa1: '/kʌt/', vi1: 'cắt', w2: 'cat', ipa2: '/kæt/', vi2: 'con mèo' }
+        ]
+      },
+      {
+        id: 'er-long', symbol: '/ɜː/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm đơn dài)',
+        place: 'Central-Mid', placeVi: 'Giữa - Trung tâm (Open-mid Central)', voicing: 'voiced',
+        titleVi: 'Nguyên âm ơ dài (Cong lưỡi nhẹ)', titleEn: 'Open-mid Central Unrounded Vowel',
+        airflowVi: 'Giữ lưỡi giữa miệng + Kéo dài',
+        sampleWord: 'bird',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 144,188 C 168,168 196,168 220,188 C 232,204 232,240 228,272 L 152,272 C 142,248 138,208 144,188 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 168 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi (Lips):</strong> Hơi hé mở, thả lỏng (hoặc hơi tròn nhẹ).',
+          '<strong>Lưỡi (Tongue):</strong> Nâng phần giữa lưỡi lên độ cao trung bình. Nếu nói giọng Anh-Mỹ (/ɝ/), hơi cuộn nhẹ đầu lưỡi lên trên.',
+          '<strong>Độ dài:</strong> Kéo dài âm "ơ" trầm ấm.'
+        ],
+        vnTip: 'Đây là âm nhấn trọng âm nên luôn đọc dài và rõ ("bird, work, girl, learn, nurse"). Đừng đọc nhầm "work" (/wɜːk/) thành "walk" (/wɔːk/)!',
+        examples: [
+          { pos: 'Đầu từ', word: 'early', ipa: '/ˈɜːli/', vi: 'sớm' },
+          { pos: 'Giữa từ', word: 'bird', ipa: '/bɜːd/', vi: 'con chim' },
+          { pos: 'Giữa từ', word: 'work', ipa: '/wɜːk/', vi: 'làm việc' }
+        ],
+        minimalPairs: [
+          { w1: 'bird', ipa1: '/bɜːd/', vi1: 'con chim', w2: 'bed', ipa2: '/bed/', vi2: 'cái giường' },
+          { w1: 'fur', ipa1: '/fɜː/', vi1: 'lông thú', w2: 'four', ipa2: '/fɔː/', vi2: 'số bốn' }
+        ]
+      },
+      {
+        id: 'schwa', symbol: '/ə/', category: 'vowel', vowelType: 'Monophthong (Nguyên âm ngắn nhất - Schwa)',
+        place: 'Central-Mid', placeVi: 'Trung tâm tuyệt đối (Mid Central)', voicing: 'voiced',
+        titleVi: 'Nguyên âm ơ ngắn (Âm Schwa)', titleEn: 'Mid Central Vowel (Schwa)',
+        airflowVi: 'Cơ miệng thả lỏng hoàn toàn',
+        sampleWord: 'about',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 142,192 C 166,178 194,178 220,192 C 232,206 232,240 228,272 L 152,272 C 142,248 136,210 142,192 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 178 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Môi, Hàm &amp; Lưỡi:</strong> Tất cả cơ quan phát âm ở trạng thái nghỉ ngơi, thả lỏng hoàn toàn tự nhiên.',
+          '<strong>Âm thanh:</strong> Phát ra một tiếng "ơ" cực ngắn, nhẹ và lướt nhanh (không bao giờ mang trọng âm).'
+        ],
+        vnTip: 'Đây là âm QUAN TRỌNG NHẤT để nói tiếng Anh tự nhiên như người bản xứ! Mọi nguyên âm (a, e, i, o, u) ở âm tiết không nhấn trọng âm đều giảm thành /ə/ (ví dụ: "banana" /bəˈnɑːnə/, "teacher" /ˈtiːtʃə/). Người Việt hay đọc rõ mồn một mọi chữ cái khiến câu nói bị cứng.',
+        examples: [
+          { pos: 'Đầu từ', word: 'about', ipa: '/əˈbaʊt/', vi: 'về / khoảng' },
+          { pos: 'Giữa từ', word: 'banana', ipa: '/bəˈnɑːnə/', vi: 'quả chuối' },
+          { pos: 'Cuối từ', word: 'teacher', ipa: '/ˈtiːtʃə/', vi: 'giáo viên' }
+        ],
+        minimalPairs: [
+          { w1: 'accept', ipa1: '/əkˈsept/', vi1: 'chấp nhận', w2: 'except', ipa2: '/ɪkˈsept/', vi2: 'ngoại trừ' },
+          { w1: 'affect', ipa1: '/əˈfekt/', vi1: 'ảnh hưởng', w2: 'effect', ipa2: '/ɪˈfekt/', vi2: 'hiệu ứng' }
+        ]
+      },
+
+      // -------------------- 7. DIPHTHONGS (8 ÂM) --------------------
+      {
+        id: 'ei', symbol: '/eɪ/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi)',
+        place: 'Front-Glide', placeVi: 'Lướt /e/ -> /ɪ/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /eɪ/ (Ê-i)', titleEn: 'Closing Diphthong /eɪ/',
+        airflowVi: 'Lưỡi nâng dần từ /e/ lên /ɪ/',
+        sampleWord: 'day',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 140,186 C 164,154 192,156 218,186 C 230,202 232,238 228,272 L 152,272 C 142,248 135,206 140,186 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 156 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/e/):</strong> Mở miệng vừa phát âm /e/ rõ và dài hơn.',
+          '<strong>Kết thúc (/ɪ/):</strong> Khép dần hàm và nâng lưỡi lướt nhẹ sang /ɪ/ (khóe miệng hơi kéo ngang).'
+        ],
+        vnTip: 'Người Việt hay đọc "day, make, name" thành chữ "đê, mếch, nêm" (chỉ có 1 âm ê đơn điệu). Hãy thêm độ lướt nhẹ sang "i" ở cuối ("đê-i, mê-ik") để giọng nghe tự nhiên hơn hẳn!',
+        examples: [
+          { pos: 'Đầu từ', word: 'eight', ipa: '/eɪt/', vi: 'số tám' },
+          { pos: 'Giữa từ', word: 'make', ipa: '/meɪk/', vi: 'làm / tạo ra' },
+          { pos: 'Cuối từ', word: 'day', ipa: '/deɪ/', vi: 'ngày' }
+        ],
+        minimalPairs: [
+          { w1: 'late', ipa1: '/leɪt/', vi1: 'muộn', w2: 'let', ipa2: '/let/', vi2: 'để cho' },
+          { w1: 'pain', ipa1: '/peɪn/', vi1: 'nỗi đau', w2: 'pen', ipa2: '/pen/', vi2: 'cây bút' }
+        ]
+      },
+      {
+        id: 'ai', symbol: '/aɪ/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi)',
+        place: 'Front-Glide', placeVi: 'Lướt /a/ -> /ɪ/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /aɪ/ (A-i)', titleEn: 'Closing Diphthong /aɪ/',
+        airflowVi: 'Mở rộng /a/ rồi khép lên /ɪ/',
+        sampleWord: 'my',
+        svg: {
+          lipState: 'spread',
+          tongue: 'M 142,196 C 164,166 194,168 220,190 C 232,206 232,240 228,272 L 152,272 C 142,248 136,214 142,196 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 168 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/a/):</strong> Hạ cằm mở rộng miệng phát âm /a/ rõ ràng.',
+          '<strong>Kết thúc (/ɪ/):</strong> Khép dần hàm và nâng thân lưỡi lướt sang /ɪ/.'
+        ],
+        vnTip: 'Giống vần "ai" tiếng Việt ("mai"), nhưng cần mở rộng miệng ở phần đầu /a/ và nối liền mạch với phụ âm cuối nếu có ("like, time, five").',
+        examples: [
+          { pos: 'Đầu từ', word: 'eye', ipa: '/aɪ/', vi: 'con mắt' },
+          { pos: 'Giữa từ', word: 'time', ipa: '/taɪm/', vi: 'thời gian' },
+          { pos: 'Cuối từ', word: 'my', ipa: '/maɪ/', vi: 'của tôi' }
+        ],
+        minimalPairs: [
+          { w1: 'bike', ipa1: '/baɪk/', vi1: 'xe đạp', w2: 'back', ipa2: '/bæk/', vi2: 'phía sau' },
+          { w1: 'ride', ipa1: '/raɪd/', vi1: 'lái xe', w2: 'red', ipa2: '/red/', vi2: 'màu đỏ' }
+        ]
+      },
+      {
+        id: 'oi', symbol: '/ɔɪ/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi)',
+        place: 'Front-Glide', placeVi: 'Lướt /ɔː/ -> /ɪ/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /ɔɪ/ (O-i)', titleEn: 'Closing Diphthong /ɔɪ/',
+        airflowVi: 'Tròn môi /ɔː/ rồi kéo ngang /ɪ/',
+        sampleWord: 'boy',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 144,192 C 168,166 196,168 220,190 C 232,206 232,240 228,272 L 152,272 C 142,248 138,210 144,192 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 168 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/ɔː/):</strong> Chu tròn môi phát âm /ɔː/ sâu và tròn.',
+          '<strong>Kết thúc (/ɪ/):</strong> Kéo dần môi về trạng thái thả lỏng và nâng lưỡi lướt sang /ɪ/.'
+        ],
+        vnTip: 'Tương tự vần "oi" trong tiếng Việt ("voi"), nhưng phần đầu /ɔː/ cần tròn môi sâu hơn.',
+        examples: [
+          { pos: 'Đầu từ', word: 'oil', ipa: '/ɔɪl/', vi: 'dầu' },
+          { pos: 'Giữa từ', word: 'voice', ipa: '/vɔɪs/', vi: 'giọng nói' },
+          { pos: 'Cuối từ', word: 'boy', ipa: '/bɔɪ/', vi: 'cậu bé' }
+        ],
+        minimalPairs: [
+          { w1: 'boy', ipa1: '/bɔɪ/', vi1: 'cậu bé', w2: 'buy', ipa2: '/baɪ/', vi2: 'mua' },
+          { w1: 'toy', ipa1: '/tɔɪ/', vi1: 'đồ chơi', w2: 'tie', ipa2: '/taɪ/', vi2: 'cà vạt' }
+        ]
+      },
+      {
+        id: 'ou', symbol: '/əʊ/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi)',
+        place: 'Back-Glide', placeVi: 'Lướt /ə/ -> /ʊ/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /əʊ/ (Ơ-u / Ô-u)', titleEn: 'Closing Diphthong /əʊ/',
+        airflowVi: 'Từ trung tâm /ə/ chu môi sang /ʊ/',
+        sampleWord: 'go',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 148,190 C 172,172 202,164 224,178 C 234,196 232,238 228,272 L 152,272 C 142,248 140,210 148,190 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 166 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/ə/ hoặc /o/):</strong> Thả lỏng môi phát âm /ə/ (Anh-Anh) hoặc /o/ (Anh-Mỹ /oʊ/).',
+          '<strong>Kết thúc (/ʊ/):</strong> Khum tròn hai môi lại và kéo lưỡi về sau lướt sang /ʊ/.'
+        ],
+        vnTip: 'Người Việt hay đọc "go, home, phone" thành chữ "gô, hôm, phôn" cứng nhắc. Hãy kết thúc bằng động tác chu nhẹ môi sang âm "u" ("gơ-u, hơ-um, phơ-un")!',
+        examples: [
+          { pos: 'Đầu từ', word: 'open', ipa: '/ˈəʊpən/', vi: 'mở ra' },
+          { pos: 'Giữa từ', word: 'home', ipa: '/həʊm/', vi: 'nhà' },
+          { pos: 'Cuối từ', word: 'go', ipa: '/ɡəʊ/', vi: 'đi' }
+        ],
+        minimalPairs: [
+          { w1: 'coat', ipa1: '/kəʊt/', vi1: 'áo khoác', w2: 'caught', ipa2: '/kɔːt/', vi2: 'đã bắt' },
+          { w1: 'so', ipa1: '/səʊ/', vi1: 'vì vậy', w2: 'saw', ipa2: '/sɔː/', vi2: 'đã thấy' }
+        ]
+      },
+      {
+        id: 'au', symbol: '/aʊ/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi)',
+        place: 'Back-Glide', placeVi: 'Lướt /a/ -> /ʊ/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /aʊ/ (A-u)', titleEn: 'Closing Diphthong /aʊ/',
+        airflowVi: 'Mở rộng /a/ rồi chu môi sang /ʊ/',
+        sampleWord: 'now',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 146,198 C 170,180 202,170 224,184 C 234,200 232,240 228,272 L 152,272 C 142,248 138,214 146,198 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 216, y: 172 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/a/):</strong> Mở rộng miệng phát âm /a/ rõ ràng.',
+          '<strong>Kết thúc (/ʊ/):</strong> Khép dần hàm và chu tròn hai môi lướt sang /ʊ/.'
+        ],
+        vnTip: 'Giống vần "ao/au" trong tiếng Việt ("đau, cao"), nhưng cần chu môi rõ ở cuối âm /ʊ/ ("now, house, about").',
+        examples: [
+          { pos: 'Đầu từ', word: 'out', ipa: '/aʊt/', vi: 'ra ngoài' },
+          { pos: 'Giữa từ', word: 'house', ipa: '/haʊs/', vi: 'ngôi nhà' },
+          { pos: 'Cuối từ', word: 'now', ipa: '/naʊ/', vi: 'bây giờ' }
+        ],
+        minimalPairs: [
+          { w1: 'now', ipa1: '/naʊ/', vi1: 'bây giờ', w2: 'no', ipa2: '/nəʊ/', vi2: 'không' },
+          { w1: 'town', ipa1: '/taʊn/', vi1: 'thị trấn', w2: 'tone', ipa2: '/təʊn/', vi2: 'giọng điệu' }
+        ]
+      },
+      {
+        id: 'ia', symbol: '/ɪə/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi hướng tâm)',
+        place: 'Centering-Glide', placeVi: 'Lướt /ɪ/ -> /ə/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /ɪə/ (I-ơ)', titleEn: 'Centering Diphthong /ɪə/',
+        airflowVi: 'Từ /ɪ/ thả lỏng về trung tâm /ə/',
+        sampleWord: 'here',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 142,190 C 166,168 194,170 220,190 C 232,206 232,240 228,272 L 152,272 C 142,248 136,210 142,190 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 170 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/ɪ/):</strong> Phát âm /ɪ/ ngắn.',
+          '<strong>Kết thúc (/ə/):</strong> Hạ nhẹ hàm và thả lỏng lưỡi về vị trí trung tâm /ə/ (trong giọng Mỹ sẽ cuộn nhẹ lưỡi âm /r/ cuối).'
+        ],
+        vnTip: 'Giống vần "ia" tiếng Việt ("kia, chia"), nhưng phần cuối thả lỏng về /ə/ nhẹ ("here, near, idea").',
+        examples: [
+          { pos: 'Đầu từ', word: 'ear', ipa: '/ɪə/', vi: 'cái tai' },
+          { pos: 'Giữa từ', word: 'really', ipa: '/ˈrɪəli/', vi: 'thực sự' },
+          { pos: 'Cuối từ', word: 'here', ipa: '/hɪə/', vi: 'ở đây' }
+        ],
+        minimalPairs: [
+          { w1: 'hear', ipa1: '/hɪə/', vi1: 'nghe', w2: 'hair', ipa2: '/heə/', vi2: 'mái tóc' },
+          { w1: 'beer', ipa1: '/bɪə/', vi1: 'bia', w2: 'bear', ipa2: '/beə/', vi2: 'con gấu' }
+        ]
+      },
+      {
+        id: 'ea', symbol: '/eə/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi hướng tâm)',
+        place: 'Centering-Glide', placeVi: 'Lướt /e/ -> /ə/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /eə/ (E-ơ)', titleEn: 'Centering Diphthong /eə/',
+        airflowVi: 'Từ /e/ lướt về trung tâm /ə/',
+        sampleWord: 'hair',
+        svg: {
+          lipState: 'open',
+          tongue: 'M 142,194 C 166,174 194,176 220,192 C 232,206 232,240 228,272 L 152,272 C 142,248 136,212 142,194 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 174 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/e/):</strong> Mở miệng vừa phát âm /e/ (hơi mở rộng hơn /e/ đơn).',
+          '<strong>Kết thúc (/ə/):</strong> Thả lỏng lưỡi và môi lướt nhẹ sang /ə/.'
+        ],
+        vnTip: 'Người Việt hay nhầm "hair" (/heə/) với "hear" (/hɪə/). Hãy nhớ /eə/ mở miệng rộng hơn ngay từ đầu ("e-ơ" thay vì "i-ơ").',
+        examples: [
+          { pos: 'Đầu từ', word: 'air', ipa: '/eə/', vi: 'không khí' },
+          { pos: 'Giữa từ', word: 'parents', ipa: '/ˈpeərənts/', vi: 'bố mẹ' },
+          { pos: 'Cuối từ', word: 'hair', ipa: '/heə/', vi: 'mái tóc' }
+        ],
+        minimalPairs: [
+          { w1: 'fair', ipa1: '/feə/', vi1: 'công bằng', w2: 'fear', ipa2: '/fɪə/', vi2: 'nỗi sợ' },
+          { w1: 'where', ipa1: '/weə/', vi1: 'ở đâu', w2: 'we’re', ipa2: '/wɪə/', vi2: 'chúng tôi là' }
+        ]
+      },
+      {
+        id: 'ua', symbol: '/ʊə/', category: 'vowel', vowelType: 'Diphthong (Nguyên âm đôi hướng tâm)',
+        place: 'Centering-Glide', placeVi: 'Lướt /ʊ/ -> /ə/', voicing: 'voiced',
+        titleVi: 'Nguyên âm đôi /ʊə/ (U-ơ)', titleEn: 'Centering Diphthong /ʊə/',
+        airflowVi: 'Từ /ʊ/ mở dần về trung tâm /ə/',
+        sampleWord: 'tour',
+        svg: {
+          lipState: 'round',
+          tongue: 'M 146,192 C 170,174 198,170 222,184 C 234,200 232,240 228,272 L 152,272 C 142,248 138,210 146,192 Z',
+          velum: 'M 210,129 C 228,133 244,136 258,133',
+          articulationPoint: { x: 182, y: 174 }, burst: false, nasal: false, oral: true
+        },
+        steps: [
+          '<strong>Bắt đầu (/ʊ/):</strong> Khum nhẹ môi phát âm /ʊ/ ngắn.',
+          '<strong>Kết thúc (/ə/):</strong> Mở thả lỏng môi và lưỡi lướt sang /ə/.'
+        ],
+        vnTip: 'Giống vần "ua" tiếng Việt ("cua, mua"). Trong tiếng Anh hiện đại, nhiều từ có /ʊə/ như "sure, poor, tour" cũng thường được đọc chuyển sang /ɔː/ ("shɔː").',
+        examples: [
+          { pos: 'Giữa từ', word: 'tourist', ipa: '/ˈtʊərɪst/', vi: 'du khách' },
+          { pos: 'Cuối từ', word: 'tour', ipa: '/tʊə/', vi: 'chuyến du lịch' },
+          { pos: 'Cuối từ', word: 'pure', ipa: '/pjʊə/', vi: 'tinh khiết' }
+        ],
+        minimalPairs: [
+          { w1: 'tour', ipa1: '/tʊə/', vi1: 'chuyến đi', w2: 'tore', ipa2: '/tɔː/', vi2: 'đã xé' },
+          { w1: 'cure', ipa1: '/kjʊə/', vi1: 'chữa trị', w2: 'core', ipa2: '/kɔː/', vi2: 'cốt lõi' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DỮ LIỆU GIẢI PHẪU CƠ QUAN PHÁT ÂM (ORGANS OF SPEECH EXPLORER)
+    // =========================================================================
+    const ANATOMY_DATA = [
+      {
+        id: 'lips',
+        name: '1. Lips (Đôi môi: Upper & Lower Lip)',
+        type: 'Cơ quan cấu âm chủ động (Active Articulator)',
+        tag: 'Bilabial / Labiodental',
+        desc: 'Đôi môi có khả năng đóng kín hoàn toàn để chặn hơi, khép nhẹ chạm răng cửa trên, chu tròn về phía trước hoặc kéo căng sang hai bên.',
+        role: 'Đóng vai trò quyết định trong nhóm âm hai môi (/p, b, m, w/), âm môi-răng (/f, v/) và quyết định độ tròn/dẹt của toàn bộ nguyên âm (/uː, ɔː, ʃ/ chu môi; /iː, æ/ kéo căng).',
+        phonemeIds: ['p', 'b', 'm', 'w', 'f', 'v', 'sh', 'zh', 'u-long', 'o-long']
+      },
+      {
+        id: 'teeth',
+        name: '2. Teeth (Hàm răng cửa: Upper & Lower Teeth)',
+        type: 'Cơ quan cấu âm thụ động (Passive Articulator)',
+        tag: 'Labiodental / Dental',
+        desc: 'Hàm răng cửa trên đóng vai trò điểm tựa cố định để môi dưới chạm vào hoặc để đầu lưỡi luồn qua tạo khe hẹp ma sát.',
+        role: 'Tạo nên cặp âm đặc trưng nhất của tiếng Anh là /θ/ ("think") và /ð/ ("this") khi đầu lưỡi đặt giữa hai hàm răng — hai âm mà người Việt hay đọc nhầm thành "th" hoặc "đ".',
+        phonemeIds: ['f', 'v', 'theta', 'eth']
+      },
+      {
+        id: 'alveolar',
+        name: '3. Alveolar Ridge (Gờ lợi / Chân răng trên)',
+        type: 'Cơ quan cấu âm thụ động (Passive Articulator)',
+        tag: 'Alveolar (Nhiều âm nhất)',
+        desc: 'Là phần gờ thịt nhô lên cứng ngay phía sau chân hàm răng cửa trên. Bạn có thể dùng đầu lưỡi chạm lên để cảm nhận vùng gồ ghề này.',
+        role: 'Đây là "trạm phát âm bận rộn nhất" trong tiếng Anh! Khác với tiếng Việt hay đặt lưỡi sát răng, tiếng Anh lùi đầu lưỡi lên gờ lợi để tạo các âm /t, d, s, z, n, l/.',
+        phonemeIds: ['t', 'd', 's', 'z', 'n', 'l']
+      },
+      {
+        id: 'postalveolar',
+        name: '4. Post-alveolar Region (Vùng sau chân răng)',
+        type: 'Cơ quan cấu âm thụ động',
+        tag: 'Post-alveolar',
+        desc: 'Nằm ngay phía sau gờ lợi, nơi vòm miệng bắt đầu uốn cong lõm lên trên.',
+        role: 'Khi đầu/thân lưỡi nâng lên vùng này kết hợp chu môi, ta tạo ra bộ 4 âm nặng đặc trưng (/ʃ, ʒ, tʃ, dʒ/) và âm /r/ cuộn lưỡi.',
+        phonemeIds: ['sh', 'zh', 'tsh', 'dzh', 'r']
+      },
+      {
+        id: 'hardpalate',
+        name: '5. Hard Palate (Ngạc cứng / Vòm miệng cứng)',
+        type: 'Cơ quan cấu âm thụ động',
+        tag: 'Palatal & Front Vowels',
+        desc: 'Phần vòm xương cứng nằm ở chính giữa trần khoang miệng.',
+        role: 'Phần giữa của lưỡi nâng lên gần ngạc cứng để tạo âm tiếp cận /j/ ("yes, you") và các nguyên âm hàng trước như /iː, ɪ/.',
+        phonemeIds: ['j', 'i-long', 'i-short', 'e']
+      },
+      {
+        id: 'velum',
+        name: '6. Velum / Soft Palate (Ngạc mềm / Vòm miệng mềm)',
+        type: 'Cơ quan cấu âm kép (Van đóng mở khoang mũi)',
+        tag: 'Velar & Nasal Control',
+        desc: 'Phần mô mềm ở phía sau trần khoang miệng, kết thúc bằng lưỡi gà (Uvula). Ngạc mềm có thể nâng lên hoặc hạ xuống như một chiếc van.',
+        role: '1) Khi nâng lên: chặn lối thông lên mũi để tạo âm miệng. 2) Khi hạ xuống: mở đường cho hơi lên mũi tạo 3 âm mũi (/m, n, ŋ/). 3) Gốc lưỡi chạm vào ngạc mềm tạo ra /k, g, ŋ/.',
+        phonemeIds: ['k', 'g', 'ng', 'm', 'n']
+      },
+      {
+        id: 'tongue',
+        name: '7. Tongue (Lưỡi: Tip, Blade, Front, Back)',
+        type: 'Cơ quan cấu âm chủ động linh hoạt nhất',
+        tag: 'All Vowels & Most Consonants',
+        desc: 'Được chia thành 4 vùng: Đầu lưỡi (Tip), Phiến lưỡi (Blade), Thân trước (Front) và Gốc lưỡi (Back).',
+        role: 'Lưỡi thay đổi hình dáng và độ cao liên tục để chặn hơi, tạo khe ma sát cho phụ âm và định hình khoang cộng hưởng cho toàn bộ 20 nguyên âm.',
+        phonemeIds: ['t', 'd', 'theta', 'eth', 's', 'z', 'l', 'r', 'k', 'g', 'ae', 'a-long']
+      },
+      {
+        id: 'vocalcords',
+        name: '8. Vocal Cords & Glottis (Dây thanh quản & Thanh môn)',
+        type: 'Nguồn phát thanh (Phonation Source)',
+        tag: 'Voiced vs Voiceless',
+        desc: 'Hai nếp gấp niêm mạc nằm ngang trong thanh quản (hộp thanh âm ở cổ họng). Khoảng trống giữa chúng gọi là thanh môn (Glottis).',
+        role: 'Quyết định sự khác biệt sống còn giữa Âm vô thanh (dây thanh mở, không rung: /p, t, k, f, θ, s, ʃ, tʃ, h/) và Âm hữu thanh (dây thanh khép và rung hàng trăm lần/giây: /b, d, g, v, ð, z, ʒ, dʒ/ và tất cả nguyên âm).',
+        phonemeIds: ['h', 'p', 'b', 's', 'z', 'theta', 'eth']
+      }
+    ];
+
+    // =========================================================================
+    // 3. DỮ LIỆU LUYỆN NGHE MINIMAL PAIRS (QUIZ)
+    // =========================================================================
+    const QUIZ_PAIRS = [
+      { group: 'pb', w1: 'pig', ipa1: '/pɪɡ/', vi1: 'con lợn', w2: 'big', ipa2: '/bɪɡ/', vi2: 'to lớn', tip: 'Chú ý luồng hơi bật mạnh ở /p/ trong "pig", còn "big" rung dây thanh trầm ấm.' },
+      { group: 'pb', w1: 'pack', ipa1: '/pæk/', vi1: 'đóng gói', w2: 'back', ipa2: '/bæk/', vi2: 'quay lại', tip: 'Âm /p/ bật gió mạnh đầu từ; /b/ rung cổ họng ngay khi mở môi.' },
+      { group: 'pb', w1: 'cap', ipa1: '/kæp/', vi1: 'mũ lưỡi trai', w2: 'cab', ipa2: '/kæb/', vi2: 'xe taxi', tip: 'Nguyên âm đứng trước /b/ ("cab") luôn được kéo dài hơn đứng trước /p/ ("cap").' },
+      { group: 'ths', w1: 'think', ipa1: '/θɪŋk/', vi1: 'suy nghĩ', w2: 'sink', ipa2: '/sɪŋk/', vi2: 'chìm xuống', tip: '/θ/ là âm thè lưỡi thổi gió nhẹ, còn /s/ là tiếng xì sắc gọn sau chân răng.' },
+      { group: 'ths', w1: 'thank', ipa1: '/θæŋk/', vi1: 'cảm ơn', w2: 'sank', ipa2: '/sæŋk/', vi2: 'đã chìm', tip: 'Đặt đầu lưỡi giữa hai răng cho /θ/ để tránh tiếng xì /s/.' },
+      { group: 'ths', w1: 'they', ipa1: '/ðeɪ/', vi1: 'họ', w2: 'day', ipa2: '/deɪ/', vi2: 'ban ngày', tip: '/ð/ thè lưỡi rung êm, còn /d/ bật đầu lưỡi từ gờ lợi.' },
+      { group: 'shs', w1: 'ship', ipa1: '/ʃɪp/', vi1: 'con tàu', w2: 'sip', ipa2: '/sɪp/', vi2: 'nhấp môi', tip: '/ʃ/ chu môi đẩy hơi dày trầm, /s/ kéo ngang môi xì cao sắc.' },
+      { group: 'shs', w1: 'she', ipa1: '/ʃiː/', vi1: 'cô ấy', w2: 'see', ipa2: '/siː/', vi2: 'nhìn thấy', tip: 'Nghe độ trầm và tiếng chu môi ở đầu từ "she" (/ʃ/).' },
+      { group: 'vowels', w1: 'sheep', ipa1: '/ʃiːp/', vi1: 'con cừu', w2: 'ship', ipa2: '/ʃɪp/', vi2: 'con tàu', tip: '/iː/ kéo dài căng môi, còn /ɪ/ bật cực ngắn và thả lỏng.' },
+      { group: 'vowels', w1: 'bad', ipa1: '/bæd/', vi1: 'tệ / xấu', w2: 'bed', ipa2: '/bed/', vi2: 'cái giường', tip: '/æ/ mở hàm rộng hạ cằm (a-bẹt), /e/ mở miệng vừa phải.' },
+      { group: 'vowels', w1: 'cup', ipa1: '/kʌp/', vi1: 'cái cốc', w2: 'cap', ipa2: '/kæp/', vi2: 'mũ lưỡi trai', tip: '/ʌ/ bật ngắn ở giữa miệng (ă/â), /æ/ mở rộng bẹt miệng.' },
+      { group: 'finals', w1: 'hat', ipa1: '/hæt/', vi1: 'cái mũ', w2: 'had', ipa2: '/hæd/', vi2: 'đã có', tip: 'Từ kết thúc bằng phụ âm hữu thanh /d/ ("had") luôn kéo dài nguyên âm /æ/ hơn từ kết thúc bằng /t/ ("hat").' },
+      { group: 'finals', w1: 'eyes', ipa1: '/aɪz/', vi1: 'đôi mắt', w2: 'ice', ipa2: '/aɪs/', vi2: 'nước đá', tip: '"Eyes" kết thúc bằng /z/ rung và kéo dài vần /aɪ/; "ice" ngắt gọn bằng tiếng xì /s/.' }
+    ];
+
+    // =========================================================================
+    // 3B. DỮ LIỆU CHUỖI TỪ DỄ NHẦM LẪN PHỔ BIẾN (CONFUSING SETS)
+    // =========================================================================
+    const CONFUSING_CATEGORIES = [
+      { id: 'all', label: 'Tất cả nhóm (All)' },
+      { id: 'silent_traps', label: 'Âm câm & Bẫy chính tả VN hay sai' },
+      { id: 'ivowels', label: 'Nhóm /iː/ vs /ɪ/ & Dễ vạ miệng' },
+      { id: 'finals', label: 'Âm cuối & Lỗi Việt hóa (-p, -t, -c)' },
+      { id: 'dental', label: 'Âm /θ, ð/ vs /t, d, s, z/' },
+      { id: 'sibilant', label: 'Âm /s/ vs /ʃ/ & /tʃ, dʒ, tr/' },
+      { id: 'vowels', label: 'Nguyên âm /æ, e, ʌ, ʊ, uː, ɔː/' }
+    ];
+
+    const CONFUSING_SETS = [
+      {
+        id: 'single-singer-finger',
+        category: 'silent_traps',
+        title: 'single / singer / finger',
+        badge: 'Bẫy đuôi -ng /ŋ/ vs /ŋɡ/',
+        phonemeRefs: ['ng', 'g', 's', 'f', 'i-short'],
+        explanation: 'Người Việt thường đọc "singer" (ca sĩ) thành "sing-gơ" giống "finger" (ngón tay). Quy tắc: Danh từ ghép từ động từ + "-er" ("sing" + "er") chỉ giữ âm mũi /ŋ/ (KHÔNG bật /ɡ/); còn từ gốc có sẵn "-ger" ("finger", "single", "angry") phải bật rõ âm /ɡ/!',
+        words: [
+          { word: 'single', ipaHtml: '/ˈsɪ<strong class="text-e8-orange">ŋɡ</strong>əl/', vi: 'độc thân / đơn lẻ', note: 'Có bật âm /ɡ/ rõ ở giữa: sing-gồ' },
+          { word: 'singer', ipaHtml: '/ˈsɪ<strong class="text-e8-green font-extrabold">ŋ</strong>ər/', vi: 'ca sĩ', note: 'CHỈ có âm mũi /ŋ/, tuyệt đối không đọc /ɡ/' },
+          { word: 'finger', ipaHtml: '/ˈfɪ<strong class="text-e8-orange">ŋɡ</strong>ər/', vi: 'ngón tay', note: 'Phải bật âm /ɡ/ ở giữa: fing-gơ' }
+        ]
+      },
+      {
+        id: 'flour-flower-floor-fleur',
+        category: 'silent_traps',
+        title: 'flour / flower / floor / fleur',
+        badge: 'Đồng âm kinh điển VN hay sai',
+        phonemeRefs: ['au', 'o-long', 'er-long', 'f', 'l'],
+        explanation: 'Rất nhiều người Việt đọc "flour" (bột mì) thành "floor" (/flɔːr/ - sàn nhà) hoặc kiểu Pháp "fleur" (/flɜːr/). Thực tế: "flour" và "flower" (bông hoa) ĐỒNG ÂM HOÀN TOÀN (/flaʊər/) — đều đọc là "flao-ơ"!',
+        words: [
+          { word: 'flour', ipaHtml: '/fl<strong class="text-e8-orange">aʊ</strong>ər/', vi: 'bột mì', note: 'Đọc Y HỆT "flower" (/flaʊər/), không đọc /ɔː/' },
+          { word: 'flower', ipaHtml: '/fl<strong class="text-e8-orange">aʊ</strong>ər/', vi: 'bông hoa', note: 'Đồng âm 100% với "flour" (/flaʊər/)' },
+          { word: 'floor', ipaHtml: '/fl<strong class="text-e8-green font-extrabold">ɔː</strong>(r)/', vi: 'sàn nhà / tầng', note: 'Nguyên âm tròn môi /ɔː/ (o dài)' },
+          { word: 'fleur', ipaHtml: '/fl<strong class="text-e8-green font-extrabold">ɜː</strong>(r)/', vi: 'hoa bách hợp (gốc Pháp)', note: 'Âm /ɜː/ (ơ dài), không dùng cho bột mì' }
+        ]
+      },
+      {
+        id: 'clothes-close-cloth',
+        category: 'silent_traps',
+        title: 'clothes / close / cloth',
+        badge: 'Không đọc 2 âm tiết!',
+        phonemeRefs: ['eth', 'theta', 'z', 'ou', 'o-long'],
+        explanation: 'Lỗi kinh điển của người Việt là đọc "clothes" (quần áo) thành 2 âm tiết "cờ-lâu-dịt" (/ˈkloʊ.ðɪz/). Thực tế "clothes" CHỈ CÓ 1 ÂM TIẾT (/kloʊðz/), và trong giao tiếp nhanh người bản xứ đọc đồng âm luôn với động từ "close" (/kloʊz/)!',
+        words: [
+          { word: 'clothes', ipaHtml: '/kl<strong class="text-e8-orange">oʊðz</strong>/', vi: 'quần áo (1 âm tiết)', note: 'Chỉ 1 âm tiết! Thường đọc gọn như "close"' },
+          { word: 'close', ipaHtml: '/kl<strong class="text-e8-green font-extrabold">oʊz</strong>/', vi: 'đóng lại (v)', note: '1 âm tiết + rung đuôi /z/ (tính từ "gần": /kloʊs/)' },
+          { word: 'cloth', ipaHtml: '/kl<strong class="text-e8-orange">ɔːθ</strong>/', vi: 'vải / khăn lau', note: 'Nguyên âm /ɔː/ + thè lưỡi vô thanh /θ/' }
+        ]
+      },
+      {
+        id: 'island-iceland',
+        category: 'silent_traps',
+        title: 'island / Iceland',
+        badge: 'Chữ "s" câm',
+        phonemeRefs: ['ai', 'l', 'n', 'd', 's'],
+        explanation: 'Chữ "s" trong "island" (hòn đảo) hoàn toàn CÂM, tuyệt đối không đọc thành "ai-sờ-lần" (vì đó là tên quốc gia băng đảo "Iceland").',
+        words: [
+          { word: 'island', ipaHtml: '/ˈ<strong class="text-e8-green font-extrabold">aɪ</strong>lənd/', vi: 'hòn đảo', note: 'Chữ "s" câm hoàn toàn -> ai-lần(đ)' },
+          { word: 'Iceland', ipaHtml: '/ˈ<strong class="text-e8-orange">aɪs</strong>lənd/', vi: 'nước Iceland', note: 'Bật rõ tiếng xì /s/ ở giữa -> ai-s-lần(đ)' }
+        ]
+      },
+      {
+        id: 'receipt-recipe',
+        category: 'silent_traps',
+        title: 'receipt / recipe',
+        badge: 'Chữ "p" câm & Trọng âm',
+        phonemeRefs: ['r', 'i-long', 's', 't', 'e', 'p'],
+        explanation: '"Receipt" (hóa đơn) có chữ "p" CÂM và nhấn âm 2 (/rɪˈsiːt/ - không đọc "ri-síp-pờ"). Còn "recipe" (công thức nấu ăn) có 3 âm tiết rõ ràng và nhấn âm 1 (/ˈres.ə.pi/).',
+        words: [
+          { word: 'receipt', ipaHtml: '/rɪˈs<strong class="text-e8-green font-extrabold">iːt</strong>/', vi: 'hóa đơn (2 âm tiết)', note: 'Chữ "p" câm, nhấn âm 2, kết thúc bằng /t/' },
+          { word: 'recipe', ipaHtml: '/ˈr<strong class="text-e8-orange">esəpi</strong>/', vi: 'công thức nấu ăn (3 âm)', note: 'Nhấn âm 1, đọc đủ 3 âm tiết ré-sơ-pi' }
+        ]
+      },
+      {
+        id: 'wednesday-vegetable-comfortable',
+        category: 'silent_traps',
+        title: 'Wednesday / vegetable / comfortable',
+        badge: 'Nuốt âm tiết chuẩn bản xứ',
+        phonemeRefs: ['w', 'e', 'z', 'v', 'dzh', 'tsh', 'uh'],
+        explanation: 'Người Việt hay đọc thừa âm tiết theo mặt chữ ("Wét-nét-đây", "ve-giơ-tây-bồ", "căm-pho-tây-bồ"). Người bản xứ lược bớt nguyên âm yếu để rút gọn số âm tiết.',
+        words: [
+          { word: 'Wednesday', ipaHtml: '/ˈw<strong class="text-e8-green font-extrabold">enz</strong>deɪ/', vi: 'Thứ Tư (2 âm tiết)', note: 'Chữ "d" và "e" giữa câm -> Wen-z-đây' },
+          { word: 'vegetable', ipaHtml: '/ˈv<strong class="text-e8-orange">edʒt</strong>əbəl/', vi: 'rau củ (3 âm tiết)', note: 'Chỉ 3 âm tiết -> véch-tơ-bồ (không đọc 4 âm)' },
+          { word: 'comfortable', ipaHtml: '/ˈk<strong class="text-e8-green font-extrabold">ʌmft</strong>əbəl/', vi: 'thoải mái (3 âm tiết)', note: 'Chỉ 3 âm tiết -> cămf-tơ-bồ' }
+        ]
+      },
+      {
+        id: 'salmon-almond-calm-palm',
+        category: 'silent_traps',
+        title: 'salmon / almond / calm / palm',
+        badge: 'Chữ "l" câm trước m/n',
+        phonemeRefs: ['s', 'ae', 'm', 'a-long', 'k', 'p'],
+        explanation: 'Tất cả 4 từ này đều có chữ "l" CÂM hoàn toàn! Người Việt hay uốn lưỡi đọc thành "san-mần", "an-mần", "cam-lờ", "pam-lờ" là sai.',
+        words: [
+          { word: 'salmon', ipaHtml: '/ˈs<strong class="text-e8-orange">æm</strong>ən/', vi: 'cá hồi', note: 'Chữ "l" câm -> xăm-mần (a-bẹt /æ/)' },
+          { word: 'almond', ipaHtml: '/ˈ<strong class="text-e8-green font-extrabold">ɑːm</strong>ənd/', vi: 'hạnh nhân', note: 'Chữ "l" câm -> a-mần(đ) (/ɑː/ dài)' },
+          { word: 'calm', ipaHtml: '/k<strong class="text-e8-green font-extrabold">ɑːm</strong>/', vi: 'bình tĩnh', note: 'Chữ "l" câm -> kham (/ɑː/ dài + khép môi /m/)' },
+          { word: 'palm', ipaHtml: '/p<strong class="text-e8-orange">ɑːm</strong>/', vi: 'lòng bàn tay / cây cọ', note: 'Chữ "l" câm -> pham (bật hơi /p/ + /ɑːm/)' }
+        ]
+      },
+      {
+        id: 'colonel-kernel-queue-cue',
+        category: 'silent_traps',
+        title: 'colonel / kernel & queue / cue',
+        badge: 'Viết một đằng đọc một nẻo',
+        phonemeRefs: ['k', 'er-long', 'n', 'l', 'j', 'u-long'],
+        explanation: '"Colonel" (đại tá) đọc y hệt "kernel" (/ˈkɜːrnəl/ - không đọc "cô-lô-nen"). Còn "queue" (xếp hàng) có 4 chữ cái cuối câm hoàn toàn, đọc y hệt "cue" và chữ cái "Q" (/kjuː/).',
+        words: [
+          { word: 'colonel', ipaHtml: '/ˈk<strong class="text-e8-green font-extrabold">ɜːrn</strong>əl/', vi: 'đại tá (quân đội)', note: 'Đồng âm 100% với "kernel" (/ˈkɜːrnəl/)' },
+          { word: 'kernel', ipaHtml: '/ˈk<strong class="text-e8-green font-extrabold">ɜːrn</strong>əl/', vi: 'hạt nhân / lõi', note: 'Âm /ɜː/ dài + /nəl/' },
+          { word: 'queue', ipaHtml: '/<strong class="text-e8-orange">kjuː</strong>/', vi: 'xếp hàng / hàng đợi', note: 'Đọc y hệt chữ "Q" (/kjuː/), bỏ "-ueue"' },
+          { word: 'cue', ipaHtml: '/<strong class="text-e8-orange">kjuː</strong>/', vi: 'gợi ý / tín hiệu', note: 'Đồng âm hoàn toàn với "queue" & "Q"' }
+        ]
+      },
+      {
+        id: 'suite-sweet-suit',
+        category: 'silent_traps',
+        title: 'suite / sweet / suit',
+        badge: 'Phòng Suite ≠ Bộ Suit',
+        phonemeRefs: ['s', 'w', 'i-long', 'u-long', 't'],
+        explanation: 'Lỗi kinh điển ngành khách sạn - du lịch: "suite" (phòng hạng sang / bộ phần mềm) KHÔNG đọc là "sút" (/suːt/) mà đọc ĐỒNG ÂM HOÀN TOÀN với "sweet" (/swiːt/ - ngọt ngào)!',
+        words: [
+          { word: 'suite', ipaHtml: '/<strong class="text-e8-orange">swiːt</strong>/', vi: 'phòng hạng sang / bộ', note: 'Đọc Y HỆT "sweet" (/swiːt/)' },
+          { word: 'sweet', ipaHtml: '/<strong class="text-e8-orange">swiːt</strong>/', vi: 'ngọt ngào / kẹo', note: 'Đồng âm 100% với "suite"' },
+          { word: 'suit', ipaHtml: '/<strong class="text-e8-green font-extrabold">suːt</strong>/', vi: 'bộ com-lê / phù hợp', note: 'Không có âm /w/, nguyên âm u dài /uː/' }
+        ]
+      },
+      {
+        id: 'woman-women',
+        category: 'silent_traps',
+        title: 'woman / women',
+        badge: 'Số ít vs Số nhiều đổi âm đầu',
+        phonemeRefs: ['w', 'u-short', 'i-short', 'm', 'n'],
+        explanation: 'Chữ viết chỉ đổi "a" thành "e" ở âm tiết thứ 2, nhưng khi phát âm lại đổi hoàn toàn nguyên âm ở ÂM TIẾT ĐẦU TIÊN: số ít là /ʊ/ ("wú-mần"), số nhiều là /ɪ/ ("wí-mìn").',
+        words: [
+          { word: 'woman', ipaHtml: '/ˈw<strong class="text-e8-green font-extrabold">ʊ</strong>mən/', vi: '1 người phụ nữ (số ít)', note: 'Âm đầu /ʊ/ (u ngắn) -> wú-mần' },
+          { word: 'women', ipaHtml: '/ˈw<strong class="text-e8-orange">ɪ</strong>mɪn/', vi: 'những phụ nữ (số nhiều)', note: 'Âm đầu /ɪ/ (i ngắn) -> wí-mìn' }
+        ]
+      },
+      {
+        id: 'bear-beer-beard-bird',
+        category: 'vowels',
+        title: 'bear / beer / beard / bird',
+        badge: '4 âm /eə/ - /ɪə/ - /ɜː/ hay lẫn',
+        phonemeRefs: ['ea', 'ia', 'er-long', 'b', 'd'],
+        explanation: 'Người Việt hay đọc cả 4 từ này giống nhau thành "bia" hoặc "bơ". Hãy tách bạch: "bear" (con gấu) mở miệng /eə/; "beer" (bia) khép miệng /ɪə/; "beard" (bộ râu) thêm âm cuối /d/; "bird" (con chim) dùng ơ dài /ɜː/.',
+        words: [
+          { word: 'bear', ipaHtml: '/b<strong class="text-e8-green font-extrabold">eə</strong>(r)/', vi: 'con gấu / chịu đựng', note: 'Mở miệng từ /e/ -> be-ơ' },
+          { word: 'beer', ipaHtml: '/b<strong class="text-e8-orange">ɪə</strong>(r)/', vi: 'đồ uống bia', note: 'Bắt đầu từ /ɪ/ -> bi-ơ' },
+          { word: 'beard', ipaHtml: '/b<strong class="text-e8-orange">ɪə</strong>(r)<strong class="text-e8-orange">d</strong>/', vi: 'bộ râu quai nón', note: 'Giống "beer" nhưng bật thêm /d/ ở cuối' },
+          { word: 'bird', ipaHtml: '/b<strong class="text-e8-green font-extrabold">ɜː</strong>(r)<strong class="text-e8-orange">d</strong>/', vi: 'con chim', note: 'Nguyên âm ơ dài /ɜː/ + bật /d/' }
+        ]
+      },
+      {
+        id: 'seat-sit-seed-shit-sheet',
+        category: 'ivowels',
+        title: 'seat / sit / seed / shit / sheet',
+        badge: 'Kinh điển • Dễ vạ miệng',
+        phonemeRefs: ['i-long', 'i-short', 's', 'sh', 't', 'd'],
+        explanation: 'Chuỗi 5 từ này kết hợp 3 bẫy phát âm lớn nhất với người Việt: (1) /iː/ căng dài vs /ɪ/ ngắn thả lỏng; (2) /s/ cười nhẹ vs /ʃ/ chu môi; (3) âm cuối vô thanh /t/ ngắt gọn vs hữu thanh /d/ kéo dài nguyên âm trước nó.',
+        words: [
+          { word: 'seat', ipaHtml: '/s<strong class="text-e8-green font-extrabold">iː</strong>t/', vi: 'chỗ ngồi', note: '/s/ + /iː/ dài + bật /t/' },
+          { word: 'sit', ipaHtml: '/s<strong class="text-e8-orange">ɪ</strong>t/', vi: 'ngồi xuống', note: '/s/ + /ɪ/ cực ngắn + /t/' },
+          { word: 'seed', ipaHtml: '/s<strong class="text-e8-green font-extrabold">iː</strong><strong class="text-e8-orange">d</strong>/', vi: 'hạt giống', note: '/iː/ kéo dài hơn cả "seat" + /d/ rung' },
+          { word: 'shit', ipaHtml: '/<strong class="text-e8-orange">ʃɪ</strong>t/', vi: 'từ thô tục (!)', note: 'Chu môi /ʃ/ + /ɪ/ ngắn + /t/' },
+          { word: 'sheet', ipaHtml: '/<strong class="text-e8-orange">ʃ</strong><strong class="text-e8-green font-extrabold">iː</strong>t/', vi: 'tờ giấy / ga giường', note: 'Chu môi /ʃ/ + /iː/ căng dài + /t/' }
+        ]
+      },
+      {
+        id: 'beach-bitch',
+        category: 'ivowels',
+        title: 'beach / bitch',
+        badge: 'Cảnh báo giao tiếp (!)',
+        phonemeRefs: ['i-long', 'i-short', 'tsh'],
+        explanation: 'Nếu không kéo căng khóe miệng và giữ hơi đủ dài cho /iː/ trong "beach" (bãi biển), người nghe sẽ hiểu thành từ chửi thề "bitch" (/bɪtʃ/). Cả hai đều kết thúc bằng âm tắc xát chu môi /tʃ/.',
+        words: [
+          { word: 'beach', ipaHtml: '/b<strong class="text-e8-green font-extrabold">iː</strong>tʃ/', vi: 'bãi biển', note: 'Cười căng môi, kéo dài /iː/ 2 nhịp' },
+          { word: 'bitch', ipaHtml: '/b<strong class="text-e8-orange">ɪ</strong>tʃ/', vi: 'từ thô tục (!)', note: 'Thả lỏng miệng, bật ngắn /ɪ/ 1 nhịp' }
+        ]
+      },
+      {
+        id: 'piece-peace-piss',
+        category: 'ivowels',
+        title: 'piece / peace / piss',
+        badge: 'Đồng âm & Vạ miệng',
+        phonemeRefs: ['p', 'i-long', 'i-short', 's'],
+        explanation: '"Piece" (mảnh/miếng) và "peace" (hòa bình) đồng âm hoàn toàn /piːs/ với /iː/ dài. Nếu đọc ngắn /ɪ/ thành /pɪs/, nghĩa biến thành từ thô tục.',
+        words: [
+          { word: 'piece', ipaHtml: '/p<strong class="text-e8-green font-extrabold">iː</strong>s/', vi: 'mảnh / miếng', note: 'Bật /p/ + /iː/ kéo dài + xì /s/' },
+          { word: 'peace', ipaHtml: '/p<strong class="text-e8-green font-extrabold">iː</strong>s/', vi: 'hòa bình', note: 'Đồng âm với "piece" (/piːs/)' },
+          { word: 'piss', ipaHtml: '/p<strong class="text-e8-orange">ɪ</strong>s/', vi: 'từ thô tục (!)', note: '/ɪ/ ngắn cụt, thả lỏng môi' }
+        ]
+      },
+      {
+        id: 'sheep-ship-cheap-jeep',
+        category: 'sibilant',
+        title: 'sheep / ship / cheap / jeep',
+        badge: 'Phân biệt /ʃ/ - /tʃ/ - /dʒ/',
+        phonemeRefs: ['sh', 'tsh', 'dzh', 'i-long', 'i-short'],
+        explanation: '/ʃ/ chỉ thổi hơi xát liên tục (không chặn lưỡi); /tʃ/ chặn lưỡi sau lợi rồi bật xát vô thanh; /dʒ/ chặn bật xát kèm rung mạnh dây thanh quản.',
+        words: [
+          { word: 'sheep', ipaHtml: '/<strong class="text-e8-green font-extrabold">ʃ</strong>iːp/', vi: 'con cừu', note: 'Xát chu môi /ʃ/ + /iː/ dài' },
+          { word: 'ship', ipaHtml: '/<strong class="text-e8-green font-extrabold">ʃ</strong>ɪp/', vi: 'con tàu', note: 'Xát chu môi /ʃ/ + /ɪ/ ngắn' },
+          { word: 'cheap', ipaHtml: '/<strong class="text-e8-orange">tʃ</strong>iːp/', vi: 'rẻ tiền', note: 'Tắc xát vô thanh /tʃ/ bật mạnh' },
+          { word: 'jeep', ipaHtml: '/<strong class="text-e8-orange">dʒ</strong>iːp/', vi: 'xe jeep', note: 'Tắc xát hữu thanh /dʒ/ rung họng' }
+        ]
+      },
+      {
+        id: 'love-laugh-luck-look',
+        category: 'finals',
+        title: 'love / laugh / luck / look',
+        badge: 'Lỗi Việt hóa /v, f/ → /p/',
+        phonemeRefs: ['v', 'f', 'uh', 'u-short', 'k'],
+        explanation: 'Người Việt hay mím môi đọc "love" thành "lớp" (/p/) và "laugh" thành "láp". Hãy chạm răng trên lên môi dưới cho /v/ (rung) và /f/ (thổi gió), tách bạch với âm bật gốc lưỡi /k/ trong "luck, look".',
+        words: [
+          { word: 'love', ipaHtml: '/lʌ<strong class="text-e8-orange">v</strong>/', vi: 'tình yêu', note: 'Răng trên chạm môi dưới + rung /v/ (không mím môi thành "lớp"!)' },
+          { word: 'laugh', ipaHtml: '/lɑː<strong class="text-e8-green font-extrabold">f</strong>/', vi: 'cười lớn', note: 'Răng trên chạm môi dưới + thổi gió /f/ (không đọc "láp")' },
+          { word: 'luck', ipaHtml: '/lʌ<strong class="text-e8-green font-extrabold">k</strong>/', vi: 'may mắn', note: '/ʌ/ ngắn + bật gốc lưỡi /k/' },
+          { word: 'look', ipaHtml: '/lʊ<strong class="text-e8-green font-extrabold">k</strong>/', vi: 'nhìn', note: '/ʊ/ ngắn khum môi nhẹ + bật /k/' }
+        ]
+      },
+      {
+        id: 'safe-save-shape',
+        category: 'finals',
+        title: 'safe / save / shape',
+        badge: 'Lỗi đọc thành "sếp"',
+        phonemeRefs: ['f', 'v', 'p', 'ei', 'sh'],
+        explanation: 'Cả "safe" và "save" đều hay bị người Việt đọc thành "sếp" (/seɪp/). Hãy giữ nguyên âm đôi /eɪ/ ("sê-i") và kết thúc đúng bằng răng-môi /f/ hoặc /v/, chỉ mím hai môi /p/ ở từ "shape".',
+        words: [
+          { word: 'safe', ipaHtml: '/seɪ<strong class="text-e8-green font-extrabold">f</strong>/', vi: 'an toàn', note: 'Răng chạm môi dưới thổi gió /f/' },
+          { word: 'save', ipaHtml: '/seɪ<strong class="text-e8-orange">v</strong>/', vi: 'tiết kiệm / lưu', note: 'Răng chạm môi dưới + rung cổ họng /v/' },
+          { word: 'shape', ipaHtml: '/<strong class="text-e8-orange">ʃ</strong>eɪ<strong class="text-e8-green font-extrabold">p</strong>/', vi: 'hình dáng', note: 'Chu môi /ʃ/ + mím hai môi bật /p/' }
+        ]
+      },
+      {
+        id: 'life-live-lie-like',
+        category: 'finals',
+        title: 'life / live (adj) / live (v) / lie / like',
+        badge: 'Âm cuối quyết định nghĩa',
+        phonemeRefs: ['f', 'v', 'ai', 'i-short', 'k'],
+        explanation: 'Cùng bắt đầu bằng /l/, nhưng chỉ cần đổi phụ âm cuối (/f/, /v/, rỗng, /k/) hoặc nguyên âm (/aɪ/ vs /ɪ/) là tạo ra 5 từ hoàn toàn khác nhau.',
+        words: [
+          { word: 'life', ipaHtml: '/laɪ<strong class="text-e8-green font-extrabold">f</strong>/', vi: 'cuộc sống (n)', note: '/aɪ/ + xì răng-môi /f/' },
+          { word: 'live', ipaHtml: '/laɪ<strong class="text-e8-orange">v</strong>/', vi: 'trực tiếp (adj)', note: '/aɪ/ + rung răng-môi /v/' },
+          { word: 'live', ipaHtml: '/l<strong class="text-e8-orange">ɪv</strong>/', vi: 'sinh sống (v)', note: '/ɪ/ ngắn + rung răng-môi /v/' },
+          { word: 'lie', ipaHtml: '/l<strong class="text-e8-green font-extrabold">aɪ</strong>/', vi: 'nói dối / nằm', note: 'Âm tiết mở, không phụ âm cuối' },
+          { word: 'like', ipaHtml: '/laɪ<strong class="text-e8-green font-extrabold">k</strong>/', vi: 'thích / giống', note: '/aɪ/ + bật gốc lưỡi /k/' }
+        ]
+      },
+      {
+        id: 'rice-rise-right-ride-write',
+        category: 'finals',
+        title: 'rice / rise / right / ride / write',
+        badge: 'Độ dài /aɪ/ & Âm cuối',
+        phonemeRefs: ['s', 'z', 't', 'd', 'r', 'ai'],
+        explanation: 'Nguyên âm đôi /aɪ/ đứng trước phụ âm hữu thanh (/z/ trong "rise", /d/ trong "ride") luôn ngân dài hơn rõ rệt so với khi đứng trước phụ âm vô thanh (/s/ trong "rice", /t/ trong "right/write").',
+        words: [
+          { word: 'rice', ipaHtml: '/raɪ<strong class="text-e8-green font-extrabold">s</strong>/', vi: 'cơm / gạo', note: '/aɪ/ gọn + xì vô thanh /s/' },
+          { word: 'rise', ipaHtml: '/raɪ<strong class="text-e8-orange">z</strong>/', vi: 'tăng lên / mọc', note: '/aɪ/ ngân dài + rung /z/' },
+          { word: 'right', ipaHtml: '/raɪ<strong class="text-e8-green font-extrabold">t</strong>/', vi: 'đúng / bên phải', note: 'Đồng âm với "write" (/raɪt/)' },
+          { word: 'ride', ipaHtml: '/raɪ<strong class="text-e8-orange">d</strong>/', vi: 'lái xe / cưỡi', note: '/aɪ/ ngân dài + bật hữu thanh /d/' }
+        ]
+      },
+      {
+        id: 'think-sink-thing-sing-thick-sick',
+        category: 'dental',
+        title: 'think / sink / thing / sing / thick / sick',
+        badge: 'Thè lưỡi /θ/ vs Xì /s/',
+        phonemeRefs: ['theta', 's', 'ng', 'k'],
+        explanation: 'Chuỗi 6 từ luyện đồng thời 2 kỹ năng: đưa đầu lưỡi ra giữa hai răng cho /θ/ (không xì /s/) và phân biệt đuôi mũi /ŋ/ ("thing, sing") với đuôi bật thêm /ŋk/ ("think, sink").',
+        words: [
+          { word: 'think', ipaHtml: '/<strong class="text-e8-orange">θ</strong>ɪ<strong class="text-e8-green font-extrabold">ŋk</strong>/', vi: 'suy nghĩ', note: 'Thè lưỡi /θ/ + mũi /ŋ/ + bật /k/' },
+          { word: 'sink', ipaHtml: '/<strong class="text-e8-green font-extrabold">s</strong>ɪ<strong class="text-e8-green font-extrabold">ŋk</strong>/', vi: 'chìm / bồn rửa', note: 'Xì /s/ sau răng + /ŋk/' },
+          { word: 'thing', ipaHtml: '/<strong class="text-e8-orange">θ</strong>ɪ<strong class="text-e8-orange">ŋ</strong>/', vi: 'đồ vật / điều', note: 'Thè lưỡi /θ/ + ngân mũi /ŋ/ (không /k/)' },
+          { word: 'sing', ipaHtml: '/<strong class="text-e8-green font-extrabold">s</strong>ɪ<strong class="text-e8-orange">ŋ</strong>/', vi: 'ca hát', note: 'Xì /s/ + ngân mũi /ŋ/' },
+          { word: 'thick', ipaHtml: '/<strong class="text-e8-orange">θ</strong>ɪ<strong class="text-e8-green font-extrabold">k</strong>/', vi: 'dày / đặc', note: 'Thè lưỡi /θ/ + bật /k/' },
+          { word: 'sick', ipaHtml: '/<strong class="text-e8-green font-extrabold">s</strong>ɪ<strong class="text-e8-green font-extrabold">k</strong>/', vi: 'ốm / bệnh', note: 'Xì /s/ + bật /k/' }
+        ]
+      },
+      {
+        id: 'three-tree-free',
+        category: 'dental',
+        title: 'three / tree / free',
+        badge: 'Cụm phụ âm đầu với /r/',
+        phonemeRefs: ['theta', 't', 'f', 'r'],
+        explanation: 'Người Việt hay đọc "three" (số 3) thành "tree" (cái cây) hoặc "free" (miễn phí). Hãy nhìn gương: "three" thè đầu lưỡi trước rồi rụt vào cuộn /r/; "tree" bật đầu lưỡi từ lợi; "free" chạm răng trên môi dưới.',
+        words: [
+          { word: 'three', ipaHtml: '/<strong class="text-e8-orange">θr</strong>iː/', vi: 'số ba (3)', note: 'Thè lưỡi /θ/ -> lướt ngay vào /r/' },
+          { word: 'tree', ipaHtml: '/<strong class="text-e8-green font-extrabold">tr</strong>iː/', vi: 'cái cây', note: 'Bật đầu lưỡi từ lợi /t/ + cuộn /r/' },
+          { word: 'free', ipaHtml: '/<strong class="text-e8-green font-extrabold">fr</strong>iː/', vi: 'tự do / miễn phí', note: 'Răng trên chạm môi dưới /f/ + /r/' }
+        ]
+      },
+      {
+        id: 'walk-work-woke',
+        category: 'vowels',
+        title: 'walk / work / woke',
+        badge: 'Cặp kinh điển văn phòng',
+        phonemeRefs: ['o-long', 'er-long', 'ou', 'w', 'k'],
+        explanation: 'Lỗi giao tiếp công sở cực phổ biến: đọc "I work at..." thành "I walk at..." (đi bộ). "Walk" chu tròn môi mở hàm /ɔː/; "work" giữ lưỡi ở giữa miệng đọc /ɜː/ (ơ dài); "woke" lướt /əʊ/.',
+        words: [
+          { word: 'walk', ipaHtml: '/w<strong class="text-e8-green font-extrabold">ɔː</strong>k/', vi: 'đi bộ', note: 'Tròn môi sâu /ɔː/ (lưu ý chữ "l" câm)' },
+          { word: 'work', ipaHtml: '/w<strong class="text-e8-orange">ɜː</strong>k/', vi: 'làm việc', note: 'Âm /ɜː/ dài giữa miệng (cuộn nhẹ lưỡi US)' },
+          { word: 'woke', ipaHtml: '/w<strong class="text-e8-green font-extrabold">əʊ</strong>k/', vi: 'đã thức dậy', note: 'Nguyên âm đôi lướt từ /ə/ sang /ʊ/' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. TRẠNG THÁI ỨNG DỤNG & KHỞI TẠO
+    // =========================================================================
+    let state = {
+      selectedId: 'ng', // Mặc định chọn âm /ŋ/ — biểu tượng của [ŋɛː.ɔ]
+      plosivePhase: 'release',
+      categoryFilter: 'consonants',
+      confusingCategory: 'all',
+      accent: 'en-US',
+      selectedAnatomyId: 'lips',
+      quizCurrent: null,
+      quizAnswered: false,
+      quizScore: 0,
+      quizTotal: 0
+    };
+
+    let _seqTimers = [];
+
+    // Tự gắn class .e8-vi cho mọi phần tử .font-e8-display có chữ Việt có dấu (kể cả nội dung render động)
+    const VI_DIACRITIC_RE = /[\u00C0-\u00FF\u0102\u0103\u0110\u0111\u0128\u0129\u0168\u0169\u01A0\u01A1\u01AF\u01B0\u0300-\u036F\u1EA0-\u1EF9]/;
+    function applyViFont() {
+      document.querySelectorAll('.font-e8-display').forEach(el => {
+        el.classList.toggle('e8-vi', VI_DIACRITIC_RE.test(el.textContent));
+      });
+    }
+    let _viFontQueued = false;
+    new MutationObserver(() => {
+      if (_viFontQueued) return;
+      _viFontQueued = true;
+      requestAnimationFrame(() => { _viFontQueued = false; applyViFont(); });
+    }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('DOMContentLoaded', applyViFont);
+
+    // Chrome nạp danh sách giọng đọc bất đồng bộ: gọi sớm để lần bấm 🔊 đầu tiên chọn đúng voice
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // PWA: đăng ký service worker (chỉ chạy trên https hoặc localhost)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW register failed:', err));
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderIPAChart();
+      selectPhoneme('ng');
+      renderConfusingTab();
+      renderAnatomyExplorer();
+      generateQuizQuestion();
+    });
+
+    // =========================================================================
+    // 5. ĐIỀU HƯỚNG TAB & GIỌNG ĐỌC (WEB SPEECH API)
+    // =========================================================================
+    function switchMainTab(tabName) {
+      stopSequencePlayback();
+      ['chart', 'confusing', 'anatomy', 'quiz'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('active');
+          btn.classList.remove('text-e8-cream/75');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('active');
+          btn.classList.add('text-e8-cream/75');
+        }
+      });
+    }
+
+    function setAccent(accentCode) {
+      state.accent = accentCode;
+      const btnUs = document.getElementById('accent-us');
+      const btnUk = document.getElementById('accent-uk');
+      if (accentCode === 'en-US') {
+        btnUs.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-e8-display text-xs tracking-wider bg-e8-orange text-e8-cream shadow-sm transition';
+        btnUk.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-e8-display text-xs tracking-wider text-e8-cream/80 hover:text-e8-cream transition';
+        showToast('Đã chuyển sang giọng Anh - Mỹ (US)');
+      } else {
+        btnUk.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-e8-display text-xs tracking-wider bg-e8-orange text-e8-cream shadow-sm transition';
+        btnUs.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-e8-display text-xs tracking-wider text-e8-cream/80 hover:text-e8-cream transition';
+        showToast('Đã chuyển sang giọng Anh - Anh (UK)');
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('opacity-0'), 2200);
+    }
+
+    function speakText(word, rate = 1.0) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(word);
+          utter.lang = state.accent;
+          utter.rate = rate;
+          utter.pitch = 1.0;
+
+          const voices = window.speechSynthesis.getVoices();
+          const preferred = voices.find(v => v.lang.replace('_', '-').includes(state.accent) && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Daniel')))
+                         || voices.find(v => v.lang.replace('_', '-').includes(state.accent));
+          if (preferred) utter.voice = preferred;
+
+          window.speechSynthesis.speak(utter);
+        } else {
+          showToast('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói tự động.');
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function playCurrentSound(rate = 1.0) {
+      const item = IPA_DATA.find(p => p.id === state.selectedId);
+      if (item) {
+        speakText(item.sampleWord, rate);
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDER BẢNG IPA 44 ÂM & BỘ LỌC KHOA HỌC
+    // =========================================================================
+    function setPhonemeCategory(cat) {
+      state.categoryFilter = cat;
+      const filterBar = document.getElementById('consonant-filters');
+      ['consonants', 'vowels', 'all'].forEach(c => {
+        const btn = document.getElementById(`cat-${c}`);
+        if (c === cat) {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-e8-green text-e8-cream shadow-sm transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-e8-green-soft text-e8-green hover:bg-e8-green-tint transition';
+        }
+      });
+
+      if (cat === 'vowels') {
+        filterBar.classList.add('hidden');
+      } else {
+        filterBar.classList.remove('hidden');
+      }
+      renderIPAChart();
+    }
+
+    function renderIPAChart() {
+      const container = document.getElementById('ipa-chart-container');
+      const mannerVal = document.getElementById('filter-manner').value;
+      const placeVal = document.getElementById('filter-place').value;
+      const voicingVal = document.getElementById('filter-voicing').value;
+
+      let filtered = IPA_DATA.filter(item => {
+        if (state.categoryFilter === 'consonants' && item.category !== 'consonant') return false;
+        if (state.categoryFilter === 'vowels' && item.category !== 'vowel') return false;
+
+        if (item.category === 'consonant') {
+          if (mannerVal !== 'all' && item.manner !== mannerVal) return false;
+          if (placeVal !== 'all' && item.place !== placeVal) return false;
+          if (voicingVal !== 'all' && item.voicing !== voicingVal) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-e8-cream-card rounded-2xl p-8 text-center border border-e8-green/20">
+            <p class="text-sm font-semibold text-e8-green/80">Không có âm nào khớp với tổ hợp bộ lọc này.</p>
+            <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-e8-orange text-e8-cream text-xs font-bold">Đặt lại bộ lọc</button>
+          </div>`;
+        return;
+      }
+
+      const groups = {};
+      const groupDescriptions = {
+        'Plosive': 'Âm bật / tắc (Plosives) — Chặn hoàn toàn luồng hơi rồi bật mạnh ra ngoài',
+        'Fricative': 'Âm xát (Fricatives) — Đẩy hơi qua khe hẹp tạo tiếng ma sát liên tục',
+        'Affricate': 'Âm tắc xát (Affricates) — Kết hợp chặn hơi bật ra kèm ma sát',
+        'Nasal': 'Âm mũi (Nasals) — Hạ ngạc mềm để luồng hơi thoát qua khoang mũi',
+        'Lateral Approximant': 'Âm bên (Lateral) — Đầu lưỡi chạm lợi, hơi thoát qua hai mép lưỡi',
+        'Approximant': 'Âm tiếp cận (Approximants) — Cơ quan phát âm tiến gần nhau nhưng không chạm',
+        'Monophthong': 'Nguyên âm đơn (Monophthongs — 12 âm ngắn & dài)',
+        'Diphthong': 'Nguyên âm đôi (Diphthongs — 8 âm lướt từ âm đầu sang âm cuối)'
+      };
+
+      filtered.forEach(item => {
+        let gKey = item.category === 'consonant'
+          ? item.manner
+          : (item.vowelType.startsWith('Monophthong') ? 'Monophthong' : 'Diphthong');
+        if (!groups[gKey]) groups[gKey] = [];
+        groups[gKey].push(item);
+      });
+
+      let html = '';
+      for (const [gKey, items] of Object.entries(groups)) {
+        html += `
+          <div class="bg-e8-cream-card rounded-2xl p-4 sm:p-5 border border-e8-green/20 shadow-sm">
+            <div class="mb-3">
+              <h3 class="text-xs sm:text-sm font-bold text-e8-green">${groupDescriptions[gKey] || gKey}</h3>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+              ${items.map(p => renderPhonemeButton(p)).join('')}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderPhonemeButton(p) {
+      const isSelected = p.id === state.selectedId;
+      const isVoiceless = p.voicing === 'voiceless';
+
+      // Màu phân biệt theo Style Guide: Vô thanh (Xanh olive nhạt #eef1e2) vs Hữu thanh (Cam nhạt #fff1e7)
+      const baseColor = isVoiceless
+        ? 'bg-e8-green-soft/85 border-e8-green/25 hover:border-e8-green text-e8-green'
+        : 'bg-e8-orange-soft/80 border-e8-orange/40 hover:border-e8-orange text-e8-green';
+
+      const selectedRing = isSelected
+        ? 'ring-2 ring-e8-orange scale-[1.03] shadow-md !border-e8-orange !bg-e8-cream-card'
+        : '';
+
+      const dotColor = isVoiceless ? 'bg-e8-green' : 'bg-e8-orange';
+
+      return `
+        <button onclick="selectPhoneme('${p.id}')" 
+                class="group relative flex flex-col items-center justify-between p-2.5 rounded-xl border transition-all duration-150 ${baseColor} ${selectedRing}">
+          <span class="w-full flex items-center justify-between text-[10px] font-bold opacity-75">
+            <span class="truncate max-w-[64px]">${p.category === 'consonant' ? p.place : (p.symbol.includes('ː') ? 'Dài' : 'Ngắn')}</span>
+            <span class="w-2 h-2 rounded-full ${dotColor}" title="${isVoiceless ? 'Vô thanh' : 'Hữu thanh'}"></span>
+          </span>
+          <span class="text-xl sm:text-2xl font-bold ipa-symbol my-1 tracking-tight">${p.symbol}</span>
+          <span class="font-e8-display text-[11px] opacity-85 group-hover:opacity-100">${p.sampleWord}</span>
+        </button>
+      `;
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-manner').value = 'all';
+      document.getElementById('filter-place').value = 'all';
+      document.getElementById('filter-voicing').value = 'all';
+      setPhonemeCategory('all');
+    }
+
+    // =========================================================================
+    // 7. CẬP NHẬT SƠ ĐỒ SVG CƠ QUAN PHÁT ÂM & THẺ CHI TIẾT KHI CHỌN ÂM
+    // =========================================================================
+    function setPlosivePhase(phase) {
+      state.plosivePhase = phase;
+      updatePlosivePhaseButtons();
+      applyVocalTractGeometry(state.selectedId);
+    }
+
+    function updatePlosivePhaseButtons() {
+      const btnRelease = document.getElementById('phase-btn-release');
+      const btnClosure = document.getElementById('phase-btn-closure');
+      if (!btnRelease || !btnClosure) return;
+
+      if (state.plosivePhase === 'release') {
+        btnRelease.className = 'px-2 py-1 rounded text-[11px] font-bold bg-e8-green text-e8-cream transition';
+        btnClosure.className = 'px-2 py-1 rounded text-[11px] font-bold text-e8-green/80 hover:bg-e8-green-soft transition';
+      } else {
+        btnClosure.className = 'px-2 py-1 rounded text-[11px] font-bold bg-e8-green text-e8-cream transition';
+        btnRelease.className = 'px-2 py-1 rounded text-[11px] font-bold text-e8-green/80 hover:bg-e8-green-soft transition';
+      }
+    }
+
+    function applyVocalTractGeometry(id) {
+      const p = IPA_DATA.find(item => item.id === id);
+      if (!p) return;
+
+      const isPlosive = p.category === 'consonant' && p.manner === 'Plosive';
+      const phaseBar = document.getElementById('plosive-phase-bar');
+      if (phaseBar) {
+        if (isPlosive) {
+          phaseBar.classList.remove('hidden');
+          updatePlosivePhaseButtons();
+        } else {
+          phaseBar.classList.add('hidden');
+        }
+      }
+
+      let activeLipState = p.svg.lipState;
+      let activeTongue = p.svg.tongue;
+      let showOralAirflow = p.svg.oral;
+      let showBurstRing = p.svg.burst;
+
+      if (isPlosive && state.plosivePhase === 'closure') {
+        showOralAirflow = false;
+        showBurstRing = false;
+        if (p.place === 'Bilabial') {
+          activeLipState = 'closed';
+        }
+      } else if (isPlosive && state.plosivePhase === 'release') {
+        showOralAirflow = true;
+        showBurstRing = true;
+        if (p.place === 'Bilabial') {
+          activeLipState = 'bilabial_burst';
+        } else if (p.place === 'Alveolar') {
+          activeTongue = 'M 140,152 C 158,162 188,174 220,192 C 232,204 232,240 228,272 L 152,272 C 142,246 134,174 140,152 Z';
+        } else if (p.place === 'Velar') {
+          activeTongue = 'M 146,198 C 172,190 198,150 218,152 C 234,160 232,230 228,272 L 152,272 C 142,248 138,214 146,198 Z';
+        }
+      }
+
+      const lipData = LIP_SHAPES[activeLipState] || LIP_SHAPES.open;
+      document.getElementById('svg-tongue').setAttribute('d', activeTongue);
+      document.getElementById('svg-upper-lip').setAttribute('d', lipData.upper);
+      document.getElementById('svg-lower-lip').setAttribute('d', lipData.lower);
+      document.getElementById('svg-jaw-contour').setAttribute('d', lipData.jaw);
+      document.getElementById('svg-lower-teeth').setAttribute('y', lipData.lowerTeethY);
+      document.getElementById('svg-velum').setAttribute('d', p.svg.velum);
+
+      const contactEl = document.getElementById('svg-contact-point');
+      contactEl.setAttribute('cx', p.svg.articulationPoint.x);
+      contactEl.setAttribute('cy', p.svg.articulationPoint.y);
+
+      const burstEl = document.getElementById('svg-burst-ring');
+      burstEl.setAttribute('cx', p.svg.articulationPoint.x);
+      burstEl.setAttribute('cy', p.svg.articulationPoint.y);
+      if (showBurstRing) burstEl.classList.remove('hidden');
+      else burstEl.classList.add('hidden');
+
+      const oralArrow = document.getElementById('svg-airflow-oral');
+      const nasalArrow = document.getElementById('svg-airflow-nasal');
+      if (showOralAirflow) oralArrow.classList.remove('hidden');
+      else oralArrow.classList.add('hidden');
+
+      if (p.svg.nasal) nasalArrow.classList.remove('hidden');
+      else nasalArrow.classList.add('hidden');
+    }
+
+    function selectPhoneme(id) {
+      state.selectedId = id;
+      state.plosivePhase = 'release';
+      const p = IPA_DATA.find(item => item.id === id);
+      if (!p) return;
+
+      renderIPAChart();
+      applyVocalTractGeometry(id);
+
+      const isVoiceless = p.voicing === 'voiceless';
+      const vcLeft = document.getElementById('svg-vocal-cord-left');
+      const vcRight = document.getElementById('svg-vocal-cord-right');
+      const voicingBadge = document.getElementById('voicing-badge');
+      const symbolBox = document.getElementById('detail-symbol-box');
+
+      if (isVoiceless) {
+        vcLeft.setAttribute('d', 'M -15,0 Q -8,-7 -3,0 Q -8,7 -15,0');
+        vcRight.setAttribute('d', 'M 15,0 Q 8,-7 3,0 Q 8,7 15,0');
+        vcLeft.setAttribute('fill', '#F8F9F0');
+        vcRight.setAttribute('fill', '#F8F9F0');
+        vcLeft.classList.remove('vocal-vibrate');
+        vcRight.classList.remove('vocal-vibrate');
+
+        voicingBadge.textContent = 'Vô thanh • Dây thanh mở yên';
+        voicingBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-e8-green-soft text-e8-green border border-e8-green/25 shrink-0';
+        symbolBox.className = 'w-16 h-16 rounded-2xl bg-e8-green-soft text-e8-green border-2 border-e8-green flex items-center justify-center text-3xl font-bold ipa-symbol shadow-sm shrink-0';
+      } else {
+        vcLeft.setAttribute('d', 'M -14,0 Q -6,-5 0,0 Q -6,5 -14,0');
+        vcRight.setAttribute('d', 'M 14,0 Q 6,-5 0,0 Q 6,5 14,0');
+        vcLeft.setAttribute('fill', '#FF751F');
+        vcRight.setAttribute('fill', '#FF751F');
+        vcLeft.classList.add('vocal-vibrate');
+        vcRight.classList.add('vocal-vibrate');
+
+        voicingBadge.textContent = 'Hữu thanh • Dây thanh rung';
+        voicingBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-e8-orange-soft text-e8-green border border-e8-orange/50 shrink-0';
+        symbolBox.className = 'w-16 h-16 rounded-2xl bg-e8-orange-soft text-e8-green border-2 border-e8-orange flex items-center justify-center text-3xl font-bold ipa-symbol shadow-sm shrink-0';
+      }
+
+      document.getElementById('stat-place').textContent = p.placeVi;
+      document.getElementById('stat-manner').textContent = p.category === 'consonant' ? p.mannerVi : p.vowelType.split(' ')[0];
+      document.getElementById('stat-airflow').textContent = p.airflowVi;
+
+      symbolBox.textContent = p.symbol;
+      document.getElementById('detail-title-vi').textContent = p.titleVi;
+      document.getElementById('detail-title-en').textContent = p.titleEn;
+
+      document.getElementById('detail-steps').innerHTML = p.steps.map(s => `
+        <li class="flex items-start gap-2 bg-e8-cream p-2.5 rounded-xl border border-e8-green/10">
+          <span class="text-e8-orange font-extrabold mt-0.5">•</span>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('detail-vn-tip').textContent = p.vnTip;
+
+      document.getElementById('detail-examples').innerHTML = p.examples.map(ex => `
+        <button onclick="speakText('${ex.word}', 1.0)" class="flex flex-col items-center p-2.5 rounded-xl bg-e8-cream hover:bg-e8-green-soft border border-e8-green/20 transition text-center group">
+          <span class="text-[10px] font-bold uppercase text-e8-green/60">${ex.pos}</span>
+          <span class="font-e8-display text-sm text-e8-green group-hover:text-e8-orange mt-0.5">${ex.word}</span>
+          <span class="text-xs ipa-symbol text-e8-orange font-semibold">${ex.ipa}</span>
+          <span class="text-[11px] text-e8-green/75 mt-0.5">${ex.vi}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('detail-minimal-pairs').innerHTML = p.minimalPairs.map(mp => `
+        <div class="flex items-center justify-between gap-2 bg-e8-cream p-2.5 rounded-xl border border-e8-green/15 text-xs">
+          <button onclick="speakText('${mp.w1}', 0.95)" class="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-e8-cream-card hover:ring-1 hover:ring-e8-orange border border-e8-green/15 transition">
+            <span class="font-bold text-e8-green">${mp.w1} <span class="font-normal ipa-symbol text-e8-green/80">${mp.ipa1}</span></span>
+            <span class="text-e8-green/70 text-[11px]">${mp.vi1} 🔊</span>
+          </button>
+          <span class="font-e8-display text-e8-orange">vs</span>
+          <button onclick="speakText('${mp.w2}', 0.95)" class="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-e8-cream-card hover:ring-1 hover:ring-e8-orange border border-e8-green/15 transition">
+            <span class="font-bold text-e8-green">${mp.w2} <span class="font-normal ipa-symbol text-e8-orange">${mp.ipa2}</span></span>
+            <span class="text-e8-green/70 text-[11px]">${mp.vi2} 🔊</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. TAB 3: GIẢI PHẪU CƠ QUAN PHÁT ÂM (ORGANS OF SPEECH EXPLORER)
+    // =========================================================================
+    function renderAnatomyExplorer() {
+      const listEl = document.getElementById('anatomy-list');
+      listEl.innerHTML = ANATOMY_DATA.map(item => {
+        const active = item.id === state.selectedAnatomyId;
+        return `
+          <button onclick="selectAnatomy('${item.id}')" class="text-left p-3.5 rounded-xl border transition-all ${
+            active
+              ? 'bg-e8-green text-e8-cream border-e8-green shadow-sm'
+              : 'bg-e8-cream text-e8-green border-e8-green/20 hover:border-e8-orange'
+          }">
+            <div class="font-bold text-sm">${item.name}</div>
+            <div class="font-e8-display text-[11px] opacity-80 mt-0.5">${item.tag}</div>
+          </button>
+        `;
+      }).join('');
+
+      const current = ANATOMY_DATA.find(a => a.id === state.selectedAnatomyId);
+      if (!current) return;
+
+      document.getElementById('anat-title').textContent = current.name;
+      document.getElementById('anat-subtitle').textContent = current.type;
+      document.getElementById('anat-tag').textContent = current.tag;
+      document.getElementById('anat-desc').textContent = current.desc;
+      document.getElementById('anat-role').textContent = current.role;
+
+      document.getElementById('anat-phonemes').innerHTML = current.phonemeIds.map(pid => {
+        const p = IPA_DATA.find(x => x.id === pid);
+        if (!p) return '';
+        return `
+          <button onclick="jumpToPhoneme('${p.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-e8-cream-card border border-e8-green/25 hover:border-e8-orange shadow-sm transition">
+            <span class="text-lg font-bold ipa-symbol text-e8-orange">${p.symbol}</span>
+            <span class="font-e8-display text-xs text-e8-green">(${p.sampleWord})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAnatomy(id) {
+      state.selectedAnatomyId = id;
+      renderAnatomyExplorer();
+    }
+
+    function jumpToPhoneme(pid) {
+      switchMainTab('chart');
+      setPhonemeCategory('all');
+      selectPhoneme(pid);
+      playCurrentSound(1.0);
+    }
+
+    // =========================================================================
+    // 9. TAB 4: LUYỆN NGHE MINIMAL PAIRS (EAR TRAINING QUIZ)
+    // =========================================================================
+    function generateQuizQuestion() {
+      const cat = document.getElementById('quiz-category').value;
+      const pool = cat === 'all' ? QUIZ_PAIRS : QUIZ_PAIRS.filter(q => q.group === cat);
+      const pair = pool[Math.floor(Math.random() * pool.length)];
+      const targetIndex = Math.random() < 0.5 ? 1 : 2;
+
+      state.quizCurrent = { pair, targetIndex };
+      state.quizAnswered = false;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = `
+        <button onclick="submitQuizAnswer(1)" id="quiz-opt-1" class="p-5 rounded-2xl border-2 border-e8-green/20 bg-e8-cream hover:border-e8-orange transition text-center space-y-1">
+          <div class="font-e8-display text-2xl text-e8-green">${pair.w1}</div>
+          <div class="text-base ipa-symbol font-semibold text-e8-green/80">${pair.ipa1}</div>
+          <div class="text-xs text-e8-green/70">${pair.vi1}</div>
+        </button>
+        <button onclick="submitQuizAnswer(2)" id="quiz-opt-2" class="p-5 rounded-2xl border-2 border-e8-green/20 bg-e8-cream hover:border-e8-orange transition text-center space-y-1">
+          <div class="font-e8-display text-2xl text-e8-green">${pair.w2}</div>
+          <div class="text-base ipa-symbol font-semibold text-e8-orange">${pair.ipa2}</div>
+          <div class="text-xs text-e8-green/70">${pair.vi2}</div>
+        </button>
+      `;
+    }
+
+    function playQuizAudio(rate = 1.0) {
+      if (!state.quizCurrent) return;
+      const word = state.quizCurrent.targetIndex === 1 ? state.quizCurrent.pair.w1 : state.quizCurrent.pair.w2;
+      speakText(word, rate);
+    }
+
+    function submitQuizAnswer(chosenIndex) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      state.quizTotal += 1;
+
+      const { pair, targetIndex } = state.quizCurrent;
+      const isCorrect = chosenIndex === targetIndex;
+      if (isCorrect) state.quizScore += 1;
+
+      document.getElementById('quiz-score').textContent = `${state.quizScore} / ${state.quizTotal}`;
+
+      const btn1 = document.getElementById('quiz-opt-1');
+      const btn2 = document.getElementById('quiz-opt-2');
+      const correctBtn = targetIndex === 1 ? btn1 : btn2;
+      const wrongBtn = chosenIndex === 1 ? btn1 : btn2;
+
+      correctBtn.classList.add('!border-e8-green', '!bg-e8-green-soft');
+      if (!isCorrect) {
+        wrongBtn.classList.add('!border-e8-orange', '!bg-e8-orange-soft');
+      }
+
+      const targetWord = targetIndex === 1 ? `${pair.w1} (${pair.ipa1})` : `${pair.w2} (${pair.ipa2})`;
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.className = isCorrect
+        ? 'rounded-xl p-4 text-sm space-y-1.5 bg-e8-green-soft border border-e8-green/35 text-e8-green'
+        : 'rounded-xl p-4 text-sm space-y-1.5 bg-e8-orange-soft border border-e8-orange/45 text-e8-green';
+
+      feedbackEl.innerHTML = `
+        <div class="font-bold text-base">${isCorrect ? 'Chính xác! Bạn nghe rất tinh tai.' : `Chưa đúng rồi! Từ vừa đọc là "${targetWord}".`}</div>
+        <p class="text-xs sm:text-sm leading-relaxed"><strong>Mẹo phân biệt:</strong> ${pair.tip}</p>
+        <div class="pt-1 flex gap-2">
+          <button onclick="speakText('${pair.w1}', 0.85)" class="px-3 py-1 rounded-lg bg-e8-cream-card border border-e8-green/25 text-xs font-bold">Nghe lại "${pair.w1}" 🔊</button>
+          <button onclick="speakText('${pair.w2}', 0.85)" class="px-3 py-1 rounded-lg bg-e8-cream-card border border-e8-green/25 text-xs font-bold">Nghe lại "${pair.w2}" 🔊</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. TAB 2: CÁC CẶP ÂM & CHUỖI TỪ DỄ NHẦM LẪN PHỔ BIẾN
+    // =========================================================================
+    function setConfusingCategory(catId) {
+      stopSequencePlayback();
+      state.confusingCategory = catId;
+      renderConfusingTab();
+    }
+
+    function stopSequencePlayback() {
+      _seqTimers.forEach(t => clearTimeout(t));
+      _seqTimers = [];
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll('.confusing-word-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-e8-orange', '!bg-e8-orange-soft', 'scale-[1.03]');
+      });
+    }
+
+    function playConfusingSequence(setId, rate = 0.88) {
+      stopSequencePlayback();
+      const setItem = CONFUSING_SETS.find(s => s.id === setId);
+      if (!setItem) return;
+
+      showToast(`Đang đọc chuỗi: ${setItem.title}`);
+      setItem.words.forEach((wObj, idx) => {
+        const timer = setTimeout(() => {
+          document.querySelectorAll('.confusing-word-btn').forEach(btn => {
+            btn.classList.remove('ring-2', 'ring-e8-orange', '!bg-e8-orange-soft', 'scale-[1.03]');
+          });
+          const activeBtn = document.getElementById(`cword-${setId}-${idx}`);
+          if (activeBtn) {
+            activeBtn.classList.add('ring-2', 'ring-e8-orange', '!bg-e8-orange-soft', 'scale-[1.03]');
+          }
+          speakText(wObj.word, rate);
+        }, idx * 1450);
+        _seqTimers.push(timer);
+      });
+
+      const endTimer = setTimeout(() => {
+        document.querySelectorAll('.confusing-word-btn').forEach(btn => {
+          btn.classList.remove('ring-2', 'ring-e8-orange', '!bg-e8-orange-soft', 'scale-[1.03]');
+        });
+      }, setItem.words.length * 1450 + 300);
+      _seqTimers.push(endTimer);
+    }
+
+    function renderConfusingTab() {
+      const pillsEl = document.getElementById('confusing-filter-pills');
+      const cardsEl = document.getElementById('confusing-cards-container');
+      if (!pillsEl || !cardsEl) return;
+
+      pillsEl.innerHTML = CONFUSING_CATEGORIES.map(c => {
+        const active = c.id === state.confusingCategory;
+        const count = c.id === 'all'
+          ? CONFUSING_SETS.length
+          : CONFUSING_SETS.filter(s => s.category === c.id).length;
+
+        return `
+          <button onclick="setConfusingCategory('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            active
+              ? 'bg-e8-green text-e8-cream shadow-sm'
+              : 'bg-e8-cream text-e8-green border border-e8-green/20 hover:border-e8-orange'
+          }">
+            ${c.label} <span class="opacity-80">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      const list = state.confusingCategory === 'all'
+        ? CONFUSING_SETS
+        : CONFUSING_SETS.filter(s => s.category === state.confusingCategory);
+
+      cardsEl.innerHTML = list.map(setItem => {
+        const gridCols = setItem.words.length <= 2
+          ? 'grid-cols-2'
+          : (setItem.words.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3');
+
+        const phonemeButtons = (setItem.phonemeRefs || []).map(pid => {
+          const p = IPA_DATA.find(x => x.id === pid);
+          if (!p) return '';
+          return `
+            <button onclick="jumpToPhoneme('${p.id}')" title="Xem sơ đồ khẩu hình âm ${p.symbol}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-e8-green-soft hover:bg-e8-green-tint text-e8-green border border-e8-green/20 text-[11px] font-bold transition">
+              <span class="ipa-symbol text-e8-orange">${p.symbol}</span>
+              <span>Sơ đồ</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-e8-cream-card rounded-2xl p-4 sm:p-5 border border-e8-green/20 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2 border-b border-e8-green/15 pb-3">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-e8-orange-soft text-e8-orange border border-e8-orange/30 mb-1.5">
+                    ${setItem.badge}
+                  </span>
+                  <h3 class="font-e8-display text-base sm:text-lg text-e8-green leading-snug">${setItem.title}</h3>
+                </div>
+                <button onclick="playConfusingSequence('${setItem.id}', 0.85)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-e8-green hover:bg-e8-green-dark text-e8-cream text-xs font-bold shadow-sm transition shrink-0">
+                  <span>▶ Đọc nối tiếp</span>
+                </button>
+              </div>
+
+              <div class="grid ${gridCols} gap-2.5">
+                ${setItem.words.map((w, idx) => `
+                  <button id="cword-${setItem.id}-${idx}" onclick="speakText('${w.word}', 0.92)" class="confusing-word-btn flex flex-col items-center justify-between p-3 rounded-xl bg-e8-cream hover:bg-e8-green-soft border border-e8-green/20 transition-all duration-150 text-center group">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-e8-display text-base text-e8-green group-hover:text-e8-orange">${w.word}</span>
+                      <span class="text-xs opacity-60 group-hover:opacity-100">🔊</span>
+                    </div>
+                    <span class="text-sm ipa-symbol font-semibold text-e8-green/85 my-0.5">${w.ipaHtml}</span>
+                    <span class="text-xs font-bold text-e8-green">${w.vi}</span>
+                    <span class="text-[10px] text-e8-green/70 mt-1 leading-tight">${w.note}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-e8-green/15">
+              <p class="text-xs sm:text-sm text-e8-green/90 leading-relaxed bg-e8-orange-soft/70 p-3 rounded-xl border border-e8-orange/30">
+                <strong class="text-e8-orange">Phân tích lỗi VN:</strong> ${setItem.explanation}
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-e8-green/65">Xem cấu âm trên sơ đồ:</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${phonemeButtons}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
